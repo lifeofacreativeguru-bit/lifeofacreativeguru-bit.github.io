@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marvorel | Phones and Accessories</title>
+<meta name="description" content="Marvorel gadget store: phones and accessories. Order on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--y:#ffc629;--y2:#e0a800;--bk:#0b0b0b;--bk2:#161616;--wh:#fff;--mut:#b9b4a6}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bk);color:var(--wh);line-height:1.5}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;letter-spacing:-.025em;line-height:1.02}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.strip{background:#000;color:#8d887b;font-size:12.5px;text-align:center;padding:8px 12px}
+nav{position:sticky;top:0;z-index:30;background:rgba(11,11,11,.92);backdrop-filter:blur(8px);border-bottom:1px solid #1f1f1f}
+.nv{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font-family:'Bricolage Grotesque';font-weight:800;font-size:22px;letter-spacing:.02em}
+.brand img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.links{display:flex;gap:28px;font-size:14px;font-weight:500;color:#d8d3c5}
+.links a:hover{color:var(--y)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--y);color:#111;font-weight:600;font-size:15px;padding:13px 24px;border-radius:40px;transition:.2s;border:0;cursor:pointer}
+.btn:hover{background:#fff}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid #444}.btn.ghost:hover{border-color:var(--y);color:var(--y)}
+.hero{position:relative;min-height:640px;display:flex;align-items:center;overflow:hidden}
+.hero .bg{position:absolute;inset:0;background:url('img/PxkNzkSZ8LM.jpg') 70% 40%/cover;filter:brightness(.55) saturate(.9)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0b0b 8%,rgba(11,11,11,.6) 55%,rgba(11,11,11,.1))}
+.hero .wrap{position:relative;z-index:2;padding-top:70px;padding-bottom:70px}
+.tag{display:inline-block;color:var(--y);font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;margin-bottom:18px}
+.hero h1{font-size:clamp(44px,7vw,92px);font-weight:800;max-width:720px}
+.hero h1 span{color:var(--y)}
+.hero p{max-width:480px;margin:22px 0 32px;color:#ddd8ca;font-size:18px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+section{padding:84px 0}
+.sh{max-width:640px;margin-bottom:40px}
+.sh h2{font-size:clamp(34px,4.5vw,56px);font-weight:800}
+.sh p{color:var(--mut);margin-top:14px;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:var(--bk2);border:1px solid #232323;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+.card:hover{transform:translateY(-6px);border-color:var(--y)}
+.card .ph{aspect-ratio:4/5;overflow:hidden;background:#000}
+.card img{width:100%;height:100%;object-fit:cover;display:block;transition:.5s}
+.card:hover img{transform:scale(1.05)}
+.card .b{padding:20px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:24px}
+.card p{color:var(--mut);font-size:14.5px;flex:1}
+.card .o{margin-top:10px;color:var(--y);font-weight:600;font-size:14.5px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{background:var(--y);color:#111;border-radius:22px;padding:30px}
+.step b{font-family:'Bricolage Grotesque';font-size:60px;line-height:1;font-weight:800;display:block;margin-bottom:12px}
+.step h3{font-size:25px;margin-bottom:8px}
+.step p{font-size:15.5px;color:#2b2410}
+.band{background:var(--bk2);border-radius:28px;padding:56px 40px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;border:1px solid #232323}
+.band h2{font-size:clamp(30px,4vw,48px);max-width:560px;font-weight:800}
+.faq details{border-top:1px solid #262626;padding:22px 0}
+.faq details:last-child{border-bottom:1px solid #262626}
+.faq summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between}
+.faq summary:after{content:"+";color:var(--y);font-size:24px}
+.faq details[open] summary:after{content:"–"}
+.faq p{color:var(--mut);margin-top:12px;max-width:680px}
+footer{border-top:1px solid #1f1f1f;padding:40px 0;color:#8d887b;font-size:14px}
+.ft{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.wa{position:fixed;right:18px;bottom:18px;z-index:40;background:#25d366;color:#fff;font-weight:600;padding:14px 20px;border-radius:40px;box-shadow:0 10px 30px rgba(0,0,0,.5);font-size:15px}
+.rv{opacity:0;transform:translateY(24px);transition:.7s}.rv.in{opacity:1;transform:none}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}.links{display:none}.hero:after{background:linear-gradient(180deg,rgba(11,11,11,.4),#0b0b0b 90%)}.hero{min-height:560px;align-items:flex-end}section{padding:60px 0}.band{padding:36px 24px}}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:12px}.card h3{font-size:19px}.card .b{padding:14px}.btn{padding:12px 18px;font-size:14px}.nv .btn{display:none}}
+
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.chip{background:#171717;border:1px solid #2a2a2a;color:#d8d3c5;padding:10px 18px;border-radius:30px;font-size:14px;font-weight:500;cursor:pointer;transition:.2s}
+.chip.on,.chip:hover{background:var(--y);color:#111;border-color:var(--y)}
+.search{flex:1;min-width:180px;background:#171717;border:1px solid #2a2a2a;color:#fff;padding:11px 18px;border-radius:30px;font-size:14px;font-family:inherit}
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.pc{background:var(--bk2);border:1px solid #232323;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.pc .ph{aspect-ratio:1/1;overflow:hidden;background:#000}.pc img{width:100%;height:100%;object-fit:cover;display:block;transition:.5s}.pc:hover img{transform:scale(1.05)}
+.pc .b{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pc small{color:var(--y);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.pc h3{font-size:19px;line-height:1.15}
+.pc .pr{font-weight:600;font-size:18px;margin-top:auto;padding-top:8px}
+.pc .add{margin-top:10px;width:100%;justify-content:center;padding:11px}
+.cartbtn{position:relative;background:#171717;border:1px solid #2a2a2a;color:#fff;padding:11px 18px;border-radius:30px;font-weight:600;font-size:14px;cursor:pointer}
+.cartbtn b{background:var(--y);color:#111;border-radius:20px;padding:2px 8px;margin-left:6px;font-size:13px}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:#101010;border-left:1px solid #262626;z-index:60;transform:translateX(100%);transition:.35s;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:20px;border-bottom:1px solid #222;font-family:'Bricolage Grotesque';font-size:24px;font-weight:800}
+.dh button{background:none;border:0;color:#fff;font-size:28px;cursor:pointer}
+.di{flex:1;overflow:auto;padding:14px 20px}
+.it{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #1d1d1d}
+.it img{width:60px;height:60px;border-radius:12px;object-fit:cover}
+.it div{flex:1;font-size:14px}.it .q{display:flex;gap:8px;align-items:center;margin-top:6px}
+.it .q button{width:26px;height:26px;border-radius:50%;border:1px solid #333;background:#1a1a1a;color:#fff;cursor:pointer}
+.df{padding:20px;border-top:1px solid #222}
+.tot{display:flex;justify-content:space-between;font-size:18px;font-weight:600;margin-bottom:14px}
+.mt{color:var(--mut);text-align:center;padding:40px 0}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:55;opacity:0;pointer-events:none;transition:.3s}.ov.open{opacity:1;pointer-events:auto}
+@media(max-width:900px){.pg{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.pg{gap:12px}.pc h3{font-size:16px}.pc .b{padding:12px}.pc .pr{font-size:16px}.nv .cartbtn{display:block}}
+</style></head><body>
+<div class="strip">Concept store prepared for Marvorel by Creative Guru Studio. Photos, products and prices are samples. Not live.</div>
+<nav><div class="wrap nv">
+<a class="brand" href="#top"><img src="img/logo.png" alt="Marvorel logo">MARVOREL</a>
+<div class="links"><a href="#shop">Shop</a><a href="#how">How to order</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+<button class="cartbtn" id="openCart">Cart <b id="cnt">0</b></button>
+</div></nav>
+<header class="hero" id="top" style="min-height:520px"><div class="bg"></div><div class="wrap">
+<span class="tag">Gadget store</span>
+<h1>Phones and <span>accessories</span> you can trust.</h1>
+<p>Add what you want to your cart. Your order goes straight to our WhatsApp. No sign-up, no card needed.</p>
+<div class="cta"><a class="btn" href="#shop">Shop now</a><a class="btn ghost" href="#how">How it works</a></div>
+</div></header>
+<section id="shop"><div class="wrap">
+<div class="sh"><h2>Shop</h2><p>Add to cart, then send your order on WhatsApp. We confirm price and stock before you pay.</p></div>
+<div class="tools" id="tools"><input class="search" id="q" placeholder="Search phones, earbuds, chargers..."></div>
+<div class="pg" id="pg"></div>
+</div></section>
+<section id="how" style="padding-top:0"><div class="wrap">
+<div class="sh"><h2>How to order</h2><p>Three simple steps. No account, no app to download.</p></div>
+<div class="steps">
+<div class="step"><b>1</b><h3>Add to cart</h3><p>Pick what you want. Change quantities in the cart.</p></div>
+<div class="step"><b>2</b><h3>Send on WhatsApp</h3><p>Tap send. WhatsApp opens with your full order already typed.</p></div>
+<div class="step"><b>3</b><h3>Confirm and collect</h3><p>We confirm stock and price, you pay us directly, then collect or arrange delivery.</p></div>
+</div></div></section>
+<section id="faq" style="padding-top:0"><div class="wrap faq">
+<div class="sh"><h2>Common questions</h2></div>
+<details><summary>Do I pay on the website?</summary><p>No. You send your order on WhatsApp, we confirm the price and stock, and you pay us directly.</p></details>
+<details><summary>Are the prices final?</summary><p>Prices on this page are examples. On your live store you set and update your own prices.</p></details>
+<details><summary>Where are you located?</summary><p>Add your shop address and opening hours here.</p></details>
+</div></section>
+<footer id="contact"><div class="wrap ft">
+<div><b style="color:#fff">MARVOREL</b><br>Phones and accessories</div>
+<div>WhatsApp: add number here</div>
+<a class="btn" href="#top">Back to top</a>
+</div></footer>
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="dr"><div class="dh"><span>Your cart</span><button id="cl" aria-label="Close">&times;</button></div>
+<div class="di" id="di"></div>
+<div class="df"><div class="tot"><span>Total</span><span id="tt">&#8358;0</span></div>
+<a class="btn" id="send" style="width:100%;justify-content:center" href="#" target="_blank" rel="noopener">Send order on WhatsApp</a></div></aside>
+<script>
+const WA="";/* shop WhatsApp number, e.g. 2348012345678 */
+const P=[{"id": 1, "n": "Samsung Galaxy smartphone", "c": "Phones", "img": "img/VD9Hsvg3DVQ.jpg", "p": 285000}, {"id": 2, "n": "Samsung Galaxy Z Flip", "c": "Phones", "img": "img/gsYbutxoebc.jpg", "p": 420000}, {"id": 3, "n": "Android smartphone 256GB", "c": "Phones", "img": "img/UAs4b708F-M.jpg", "p": 310000}, {"id": 4, "n": "Wireless earbuds", "c": "Audio", "img": "img/GKvh5GKbX7E.jpg", "p": 18500}, {"id": 5, "n": "Earbuds with charging case", "c": "Audio", "img": "img/V1ZY56DKoH0.jpg", "p": 42000}, {"id": 6, "n": "Leather phone case", "c": "Cases", "img": "img/FbFr5L-tqJI.jpg", "p": 8500}, {"id": 7, "n": "Magnetic phone stand", "c": "Chargers", "img": "img/ZieeEAogV9Y.jpg", "p": 15000}, {"id": 8, "n": "Phone stand and dock", "c": "Chargers", "img": "img/PxkNzkSZ8LM.jpg", "p": 19500}, {"id": 9, "n": "Fast charger 20W", "c": "Chargers", "img": "img/6l5z2EPrnFc.jpg", "p": 7500}, {"id": 10, "n": "Lightning charging cable", "c": "Chargers", "img": "img/1M0omkZlGM4.jpg", "p": 3500}, {"id": 11, "n": "USB socket charger", "c": "Chargers", "img": "img/oDd7pcgrwUs.jpg", "p": 9500}, {"id": 12, "n": "Black wrist watch", "c": "Watches", "img": "img/kq1qYJsjfcM.jpg", "p": 38000}];
+const CATS=["All"].concat([...new Set(P.map(p=>p.c))]);
+const fmt=n=>"₦"+n.toLocaleString("en-NG");
+let cat="All",term="",cart={};
+const $=s=>document.querySelector(s);
+const tools=$("#tools");
+CATS.forEach(c=>{const b=document.createElement("button");b.className="chip"+(c==="All"?" on":"");b.textContent=c;b.onclick=()=>{cat=c;[...tools.querySelectorAll(".chip")].forEach(x=>x.classList.toggle("on",x===b));draw()};tools.insertBefore(b,$("#q"))});
+$("#q").oninput=e=>{term=e.target.value.toLowerCase();draw()};
+function draw(){
+  const l=P.filter(p=>(cat==="All"||p.c===cat)&&p.n.toLowerCase().includes(term));
+  $("#pg").innerHTML=l.map(p=>'<div class="pc"><div class="ph"><img src="'+p.img+'" alt="'+p.n+'" loading="lazy"></div><div class="b"><small>'+p.c+'</small><h3>'+p.n+'</h3><div class="pr">'+fmt(p.p)+'</div><button class="btn add" onclick="add('+p.id+')">Add to cart</button></div></div>').join("")||'<p class="mt">No items found.</p>';
+}
+function add(id){cart[id]=(cart[id]||0)+1;upd();open_()}
+function chg(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];upd()}
+function upd(){
+  const ids=Object.keys(cart);let n=0,t=0;
+  $("#di").innerHTML=ids.length?ids.map(i=>{const p=P.find(x=>x.id==i),q=cart[i];n+=q;t+=q*p.p;return '<div class="it"><img src="'+p.img+'" alt=""><div>'+p.n+'<br><b>'+fmt(p.p)+'</b><div class="q"><button onclick="chg('+p.id+',-1)">&minus;</button>'+q+'<button onclick="chg('+p.id+',1)">+</button></div></div></div>'}).join(""):'<p class="mt">Your cart is empty.</p>';
+  $("#cnt").textContent=n;$("#tt").textContent=fmt(t);
+  const lines=ids.map(i=>{const p=P.find(x=>x.id==i);return "- "+cart[i]+" x "+p.n+" ("+fmt(p.p*cart[i])+")"});
+  const msg="Hello Marvorel, I would like to order:\n"+lines.join("\n")+"\nTotal: "+fmt(t)+"\nPlease confirm availability.";
+  $("#send").href="https://wa.me/"+WA+"?text="+encodeURIComponent(ids.length?msg:"Hello Marvorel, I have a question.");
+}
+function open_(){$("#dr").classList.add("open");$("#ov").classList.add("open")}
+function close_(){$("#dr").classList.remove("open");$("#ov").classList.remove("open")}
+$("#openCart").onclick=open_;$("#cl").onclick=close_;$("#ov").onclick=close_;
+draw();upd();
+</script></body></html>

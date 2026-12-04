@@ -1,0 +1,6 @@
+Photos from Unsplash (free licence, https://unsplash.com/license):
+hero: https://unsplash.com/photos/hands-working-on-car-engine-Fd6osyVbtG4
+about: https://unsplash.com/photos/a-man-working-on-a-cars-engine-with-a-wrench-nwSGKWYE9cM
+band: https://unsplash.com/photos/a-car-that-is-sitting-on-top-of-a-lift-Hv_gKPOXmwE
+tools: https://unsplash.com/photos/a-bunch-of-wrenches-and-other-tools-in-a-box-OegFhZfw6Ok
+Replace with the client's own photos when available.

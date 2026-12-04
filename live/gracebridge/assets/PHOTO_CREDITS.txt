@@ -1,0 +1,3 @@
+Photos from Unsplash (free licence, commercial use allowed, attribution not required).
+hero_kitchen.jpg: https://unsplash.com/photos/two-women-preparing-food-in-a-kitchen-mpKGpTdCI-E
+why_walk.jpg: https://unsplash.com/photos/two-women-walking-together-in-a-park-KhmGE2DX1Xk

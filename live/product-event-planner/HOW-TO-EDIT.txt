@@ -1,0 +1,18 @@
+HOW TO EDIT YOUR WEBSITE TEMPLATE (no coding needed)
+
+1. Open index.html in Notepad (right-click > Open with > Notepad).
+2. Press Ctrl+H (Find and Replace) in Notepad and replace:
+   - "Your Event Brand" / "Your Diagnostic Centre"  -> your business name
+   - "Your City"                                    -> your city or area
+   - "234XXXXXXXXXX"                                -> your WhatsApp number, international format, no plus sign (e.g. 2348012345678)
+   - "0XXX XXX XXXX"                                -> your phone number as people should see it
+3. Change the service names and descriptions the same way (search for the words you want to change).
+4. Photos: the template uses free Unsplash photos. To use your own, upload them to your hosting and replace the image links
+   (the long https://images.unsplash.com/... addresses) with your own photo links.
+5. Save the file. Double-click index.html to check it in your browser.
+
+TO PUT IT ONLINE (free): create an account on Netlify (netlify.com), choose "Add new site > Deploy manually",
+and drag the folder containing index.html onto the page. You get a live link in about a minute.
+Want your own .com address? Buy a domain from any registrar and connect it in Netlify > Domain settings.
+
+Need help or a custom version with your own photos? WhatsApp us (details on the listing).

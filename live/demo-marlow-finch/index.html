@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marlow &amp; Finch Cleaning | Home cleaners in Manchester</title>
+<meta name="description" content="Regular home cleaning, deep cleans and end-of-tenancy cleans across Greater Manchester. Same two cleaners every visit. Fixed prices, fully insured.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f6f1e7;--paper:#fffdf8;--ink:#1d2a22;--green:#244a35;--moss:#5b7a5f;--sun:#f0b92e;--line:#ddd5c3;--r:6px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:17px/1.6 'Hanken Grotesk',system-ui,sans-serif;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;letter-spacing:-.015em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.btn{display:inline-block;padding:14px 22px;border-radius:var(--r);font-weight:600;text-decoration:none;background:var(--green);color:#fff;border:2px solid var(--green);transition:.15s}
+.btn:hover{background:var(--ink);border-color:var(--ink)}
+.btn.alt{background:transparent;color:var(--green)}
+.btn.alt:hover{background:var(--green);color:#fff}
+.btn.sun{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.btn.sun:hover{background:#ffc94d;border-color:#ffc94d}
+
+header{position:sticky;top:0;z-index:20;background:rgba(246,241,231,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:Fraunces,serif;font-size:22px;font-weight:600;text-decoration:none;color:var(--green)}
+.logo span{color:var(--moss);font-style:italic;font-weight:400}
+nav ul{display:flex;gap:28px;list-style:none;padding:0;font-size:15px;font-weight:500}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.nav .tel{font-weight:600;text-decoration:none;margin-right:16px}
+.nav-r{display:flex;align-items:center}
+.nav-r .btn{padding:10px 16px;font-size:15px}
+
+.hero{padding:56px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--moss);margin-bottom:18px}
+.hero h1{font-size:clamp(40px,5.4vw,66px);margin-bottom:22px}
+.hero h1 em{font-style:italic;font-weight:400;color:var(--moss)}
+.hero p.lead{font-size:19px;max-width:30em;margin-bottom:30px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:34px}
+.facts{display:flex;gap:30px;flex-wrap:wrap;padding-top:24px;border-top:1px solid var(--line);font-size:14px}
+.facts b{display:block;font-family:Fraunces,serif;font-size:24px;font-weight:600}
+.hero-img{position:relative}
+.hero-img img{width:100%;aspect-ratio:1/1.1;object-fit:cover;object-position:35% 50%;border-radius:var(--r)}
+.note{position:absolute;left:-28px;bottom:32px;background:var(--paper);padding:16px 18px;max-width:240px;border-radius:var(--r);box-shadow:0 10px 30px rgba(29,42,34,.15);font-size:14px;line-height:1.45}
+.note b{display:block;margin-bottom:4px}
+
+section{padding:84px 0}
+.head{max-width:620px;margin-bottom:46px}
+.head h2{font-size:clamp(32px,4vw,46px);margin-bottom:14px}
+.head p{color:#4a5a50}
+
+.services{background:var(--paper);border-block:1px solid var(--line)}
+.srv{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.row{display:grid;grid-template-columns:48px 1fr auto;gap:18px;padding:26px 0;border-top:1px solid var(--line);align-items:start}
+.row .n{font-family:Fraunces,serif;color:var(--moss);font-size:20px}
+.row h3{font-size:23px;margin-bottom:6px}
+.row p{font-size:15.5px;color:#4a5a50}
+.row .p{font-weight:600;white-space:nowrap;font-size:15px;padding-top:4px}
+
+.how{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.how img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--r)}
+.steps{list-style:none;padding:0;counter-reset:s}
+.steps li{counter-increment:s;padding:0 0 28px 64px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-4px;width:44px;height:44px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-family:Fraunces,serif;font-weight:600;font-size:20px}
+.steps h3{font-size:22px;margin-bottom:4px}
+.steps p{color:#4a5a50;font-size:16px}
+
+.incl{background:var(--green);color:#f1ecdd}
+.incl h2{color:#fff}
+.incl .head p{color:#c5d3c4}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.cols h3{font-size:21px;margin-bottom:12px;color:var(--sun)}
+.cols ul{list-style:none;padding:0;font-size:15.5px}
+.cols li{padding:7px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+
+.team{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.team img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r)}
+.team blockquote{font-family:Fraunces,serif;font-size:26px;line-height:1.35;margin-bottom:18px}
+.team cite{font-style:normal;font-size:15px;color:#4a5a50}
+
+.reviews{background:var(--paper);border-block:1px solid var(--line)}
+.rv{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.rv figure{padding:26px;border:1px solid var(--line);border-radius:var(--r);background:var(--cream)}
+.rv p{margin-bottom:16px;font-size:16px}
+.rv figcaption{font-size:14px;color:#4a5a50}
+.rv figcaption b{color:var(--ink)}
+.stars{letter-spacing:2px;color:var(--sun);font-size:17px;margin-bottom:10px}
+.g{margin-top:26px;font-size:15px;color:#4a5a50}
+
+.areas p{max-width:760px;font-size:19px;line-height:1.9}
+.areas p a{text-decoration:none;border-bottom:1.5px solid var(--sun)}
+
+.quote{background:var(--paper);border-top:1px solid var(--line)}
+.q{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+.q h2{font-size:clamp(32px,4vw,46px);margin-bottom:16px}
+.q ul{list-style:none;padding:0;margin-top:22px;font-size:15.5px}
+.q li{padding:6px 0 6px 26px;position:relative}
+.q li::before{content:"";position:absolute;left:0;top:14px;width:14px;height:2px;background:var(--moss)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{font-size:14px;font-weight:600;display:grid;gap:6px}
+.full{grid-column:1/-1}
+input,select,textarea{font:inherit;padding:13px 14px;border:1.5px solid var(--line);border-radius:var(--r);background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--sun);border-color:var(--green)}
+form small{grid-column:1/-1;color:#4a5a50;font-size:13px}
+
+footer{background:var(--ink);color:#cfd6cf;padding:52px 0 36px;font-size:15px}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:34px}
+footer h4{font-family:Fraunces,serif;color:#fff;font-size:18px;margin-bottom:10px;font-weight:600}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline}
+.demo{border-top:1px solid rgba(255,255,255,.15);padding-top:20px;font-size:13px;color:#8d998f}
+
+@media(max-width:880px){
+ nav ul,.nav .tel{display:none}
+ .hero .wrap,.how,.team,.q,.srv,.cols,.rv,.fg{grid-template-columns:1fr}
+ .hero{padding-top:32px}
+ .note{left:12px;bottom:-20px}
+ .hero-img{margin-bottom:24px}
+ section{padding:60px 0}
+ .row{grid-template-columns:36px 1fr}
+ .row .p{grid-column:2}
+ form{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#">Marlow <span>&amp;</span> Finch</a>
+  <nav><ul>
+   <li><a href="#services">Services</a></li>
+   <li><a href="#how">How it works</a></li>
+   <li><a href="#reviews">Reviews</a></li>
+   <li><a href="#areas">Areas</a></li>
+  </ul></nav>
+  <div class="nav-r">
+   <a class="tel" href="tel:01614960142">0161 496 0142</a>
+   <a class="btn" href="#quote">Get a quote</a>
+  </div>
+ </div>
+</header>
+
+<main>
+<div class="hero"><div class="wrap">
+ <div>
+  <p class="eyebrow">Home cleaners &middot; Greater Manchester</p>
+  <h1>The same two cleaners, <em>every single visit.</em></h1>
+  <p class="lead">You shouldn't have to explain your kitchen to a stranger each fortnight. We send the same small team, bring our own supplies, and leave things how you'd do them if you had the time.</p>
+  <div class="ctas">
+   <a class="btn sun" href="#quote">Get a fixed price</a>
+   <a class="btn alt" href="tel:01614960142">Call 0161 496 0142</a>
+  </div>
+  <div class="facts">
+   <div><b>4.9 / 5</b>from 212 Google reviews</div>
+   <div><b>Since 2014</b>locally owned</div>
+   <div><b>&pound;5m</b>public liability cover</div>
+  </div>
+ </div>
+ <div class="hero-img">
+  <img src="https://images.unsplash.com/photo-1758273705627-937374bfa978?auto=format&fit=crop&w=900&q=75" alt="Cleaner vacuuming a bright living room" width="900" height="1125">
+  <div class="note"><b>Booked on a Tuesday?</b>We can usually start the following week. Deep cleans, 3 to 5 days.</div>
+ </div>
+</div></div>
+
+<section class="services" id="services"><div class="wrap">
+ <div class="head">
+  <h2>What we clean, and what it costs</h2>
+  <p>Prices are fixed after a quick chat about your home, so there's no surprise on the invoice. These are typical starting points.</p>
+ </div>
+ <div class="srv">
+  <div class="row"><span class="n">01</span><div><h3>Regular home clean</h3><p>Weekly or fortnightly. Kitchen, bathrooms, floors, dusting, beds if you like. Two-hour minimum.</p></div><span class="p">from &pound;16/hr</span></div>
+  <div class="row"><span class="n">02</span><div><h3>Deep clean</h3><p>Inside the oven, behind the fridge, limescale, skirting boards, window frames. A proper reset.</p></div><span class="p">from &pound;180</span></div>
+  <div class="row"><span class="n">03</span><div><h3>End of tenancy</h3><p>Checklist-based clean agents and landlords accept. Free return visit if anything's flagged within 72 hours.</p></div><span class="p">from &pound;150</span></div>
+  <div class="row"><span class="n">04</span><div><h3>Move-in &amp; after-works</h3><p>Dust and plaster after builders, or a fresh start in a new place before the boxes arrive.</p></div><span class="p">quoted</span></div>
+ </div>
+</div></section>
+
+<section id="how"><div class="wrap how">
+ <img src="https://images.unsplash.com/photo-1758273238415-01ec03d9ef27?auto=format&fit=crop&w=900&q=75" alt="Cleaner mopping a living room floor" loading="lazy" width="900" height="900">
+ <div>
+  <div class="head" style="margin-bottom:30px"><h2>Getting started takes about ten minutes</h2></div>
+  <ol class="steps">
+   <li><h3>Tell us about the place</h3><p>Bedrooms, bathrooms, pets, what bothers you most. Form below or a quick call.</p></li>
+   <li><h3>We send a fixed price</h3><p>Same day, in writing. No deposit for regular cleans.</p></li>
+   <li><h3>Meet your cleaners</h3><p>First visit is led by our team lead, who walks the house with you and notes your preferences.</p></li>
+  </ol>
+ </div>
+</div></section>
+
+<section class="incl"><div class="wrap">
+ <div class="head"><h2>A clean we'd be happy to show our own mums</h2><p>Every regular visit follows a written checklist, so nothing depends on who's feeling thorough that day.</p></div>
+ <div class="cols">
+  <div><h3>Kitchen</h3><ul><li>Hob, splashback and worktops</li><li>Sink and taps descaled</li><li>Outside of appliances</li><li>Floors vacuumed and mopped</li></ul></div>
+  <div><h3>Bathrooms</h3><ul><li>Toilet, basin, bath and shower</li><li>Glass and tiles wiped</li><li>Mirrors polished</li><li>Bins emptied</li></ul></div>
+  <div><h3>Everywhere else</h3><ul><li>Dusting, surfaces and sills</li><li>Skirting and door handles</li><li>Carpets vacuumed</li><li>Beds made, on request</li></ul></div>
+ </div>
+</div></section>
+
+<section><div class="wrap team">
+ <img src="https://images.unsplash.com/photo-1646980241033-cd7abda2ee88?auto=format&fit=crop&w=900&q=75" alt="Cleaner carrying a caddy up the stairs" loading="lazy" width="900" height="675">
+ <div>
+  <blockquote>&ldquo;We started with one van and a long list of neighbours. We still hire through word of mouth, pay above the living wage, and don't use agency staff. That's why you keep seeing the same faces.&rdquo;</blockquote>
+  <cite>Hannah Marlow, co-founder</cite>
+ </div>
+</div></section>
+
+<section class="reviews" id="reviews"><div class="wrap">
+ <div class="head"><h2>What customers in Chorlton, Didsbury and beyond say</h2></div>
+ <div class="rv">
+  <figure><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>Dawn and Priya have been coming fortnightly for two years. They spot things I'd have missed, and the house just feels calmer.</p><figcaption><b>Sarah T.</b>, Chorlton</figcaption></figure>
+  <figure><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>Booked an end-of-tenancy clean at short notice. Deposit returned in full, agent didn't raise a single thing.</p><figcaption><b>James O.</b>, Salford</figcaption></figure>
+  <figure><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>Straight answers on price and no upselling. The quote matched the invoice to the pound.</p><figcaption><b>Mrs Patel</b>, Didsbury</figcaption></figure>
+ </div>
+ <p class="g">Rated 4.9 from 212 reviews on Google. <a href="#">Read them all</a></p>
+</div></section>
+
+<section class="areas" id="areas"><div class="wrap">
+ <div class="head"><h2>Where we work</h2></div>
+ <p>We clean homes across <a href="#">Chorlton</a>, <a href="#">Didsbury</a>, <a href="#">Withington</a>, <a href="#">Fallowfield</a>, <a href="#">Sale</a>, <a href="#">Altrincham</a>, <a href="#">Stockport</a>, <a href="#">Salford</a>, <a href="#">Prestwich</a>, <a href="#">Urmston</a> and the rest of Greater Manchester. Not listed? Ask. We'll say honestly if it's too far.</p>
+</div></section>
+
+<section class="quote" id="quote"><div class="wrap q">
+ <div>
+  <h2>Get a fixed price</h2>
+  <p>Tell us a little about your home. We reply the same working day, usually within two hours.</p>
+  <ul><li>No deposit for regular cleans</li><li>Cancel any time, no contract</li><li>Supplies and equipment included</li></ul>
+ </div>
+ <form onsubmit="event.preventDefault();this.innerHTML='<p class=full style=font-size:20px>Thanks. We will be in touch today. (Demo form: nothing was sent.)</p>'">
+  <label>Name<input required name="name" autocomplete="name"></label>
+  <label>Phone<input required type="tel" name="tel" autocomplete="tel"></label>
+  <label>Postcode<input required name="pc" autocomplete="postal-code"></label>
+  <label>Service<select name="svc"><option>Regular clean</option><option>Deep clean</option><option>End of tenancy</option><option>Something else</option></select></label>
+  <label>Bedrooms<select name="bed"><option>1</option><option>2</option><option>3</option><option>4+</option></select></label>
+  <label>Bathrooms<select name="bath"><option>1</option><option>2</option><option>3+</option></select></label>
+  <label class="full">Anything we should know?<textarea rows="3" name="msg" placeholder="Pets, parking, keys, what matters most"></textarea></label>
+  <div class="full"><button class="btn" type="submit" style="cursor:pointer;font:inherit;font-weight:600">Send my request</button></div>
+  <small>We only use your details to reply to this enquiry.</small>
+ </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <div class="fg">
+  <div><h4>Marlow &amp; Finch Cleaning</h4><p>Home cleaning across Greater Manchester. Fully insured. DBS-checked staff.</p></div>
+  <div><h4>Contact</h4><p><a href="tel:01614960142">0161 496 0142</a><br><a href="#">hello@marlowfinch.example</a><br>Mon&ndash;Sat, 8am&ndash;6pm</p></div>
+  <div><h4>Services</h4><p><a href="#services">Regular cleaning</a><br><a href="#services">Deep cleaning</a><br><a href="#services">End of tenancy</a></p></div>
+ </div>
+ <p class="demo">Concept demo website with a fictional company, created as a design example. Photos from Unsplash.</p>
+</div></footer>
+
+</body>
+</html>

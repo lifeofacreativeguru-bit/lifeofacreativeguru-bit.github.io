@@ -1,0 +1,70 @@
+<body>
+<div class="strip">Concept store prepared for Marvorel by Creative Guru Studio. Photos, products and prices are samples. Not live.</div>
+<nav><div class="wrap nv">
+<a class="brand" href="#top"><img src="img/logo.png" alt="Marvorel logo">MARVOREL</a>
+<div class="links"><a href="#shop">Shop</a><a href="#how">How to order</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+<button class="cartbtn" id="openCart">Cart <b id="cnt">0</b></button>
+</div></nav>
+<header class="hero" id="top" style="min-height:520px"><div class="bg"></div><div class="wrap">
+<span class="tag">Gadget store</span>
+<h1>Phones and <span>accessories</span> you can trust.</h1>
+<p>Add what you want to your cart. Your order goes straight to our WhatsApp. No sign-up, no card needed.</p>
+<div class="cta"><a class="btn" href="#shop">Shop now</a><a class="btn ghost" href="#how">How it works</a></div>
+</div></header>
+<section id="shop"><div class="wrap">
+<div class="sh"><h2>Shop</h2><p>Add to cart, then send your order on WhatsApp. We confirm price and stock before you pay.</p></div>
+<div class="tools" id="tools"><input class="search" id="q" placeholder="Search phones, earbuds, chargers..."></div>
+<div class="pg" id="pg"></div>
+</div></section>
+<section id="how" style="padding-top:0"><div class="wrap">
+<div class="sh"><h2>How to order</h2><p>Three simple steps. No account, no app to download.</p></div>
+<div class="steps">
+<div class="step"><b>1</b><h3>Add to cart</h3><p>Pick what you want. Change quantities in the cart.</p></div>
+<div class="step"><b>2</b><h3>Send on WhatsApp</h3><p>Tap send. WhatsApp opens with your full order already typed.</p></div>
+<div class="step"><b>3</b><h3>Confirm and collect</h3><p>We confirm stock and price, you pay us directly, then collect or arrange delivery.</p></div>
+</div></div></section>
+<section id="faq" style="padding-top:0"><div class="wrap faq">
+<div class="sh"><h2>Common questions</h2></div>
+<details><summary>Do I pay on the website?</summary><p>No. You send your order on WhatsApp, we confirm the price and stock, and you pay us directly.</p></details>
+<details><summary>Are the prices final?</summary><p>Prices on this page are examples. On your live store you set and update your own prices.</p></details>
+<details><summary>Where are you located?</summary><p>Add your shop address and opening hours here.</p></details>
+</div></section>
+<footer id="contact"><div class="wrap ft">
+<div><b style="color:#fff">MARVOREL</b><br>Phones and accessories</div>
+<div>WhatsApp: add number here</div>
+<a class="btn" href="#top">Back to top</a>
+</div></footer>
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="dr"><div class="dh"><span>Your cart</span><button id="cl" aria-label="Close">&times;</button></div>
+<div class="di" id="di"></div>
+<div class="df"><div class="tot"><span>Total</span><span id="tt">&#8358;0</span></div>
+<a class="btn" id="send" style="width:100%;justify-content:center" href="#" target="_blank" rel="noopener">Send order on WhatsApp</a></div></aside>
+<script>
+const WA="";/* shop WhatsApp number, e.g. 2348012345678 */
+const P=@@PRODUCTS@@;
+const CATS=["All"].concat([...new Set(P.map(p=>p.c))]);
+const fmt=n=>"₦"+n.toLocaleString("en-NG");
+let cat="All",term="",cart={};
+const $=s=>document.querySelector(s);
+const tools=$("#tools");
+CATS.forEach(c=>{const b=document.createElement("button");b.className="chip"+(c==="All"?" on":"");b.textContent=c;b.onclick=()=>{cat=c;[...tools.querySelectorAll(".chip")].forEach(x=>x.classList.toggle("on",x===b));draw()};tools.insertBefore(b,$("#q"))});
+$("#q").oninput=e=>{term=e.target.value.toLowerCase();draw()};
+function draw(){
+  const l=P.filter(p=>(cat==="All"||p.c===cat)&&p.n.toLowerCase().includes(term));
+  $("#pg").innerHTML=l.map(p=>'<div class="pc"><div class="ph"><img src="'+p.img+'" alt="'+p.n+'" loading="lazy"></div><div class="b"><small>'+p.c+'</small><h3>'+p.n+'</h3><div class="pr">'+fmt(p.p)+'</div><button class="btn add" onclick="add('+p.id+')">Add to cart</button></div></div>').join("")||'<p class="mt">No items found.</p>';
+}
+function add(id){cart[id]=(cart[id]||0)+1;upd();open_()}
+function chg(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];upd()}
+function upd(){
+  const ids=Object.keys(cart);let n=0,t=0;
+  $("#di").innerHTML=ids.length?ids.map(i=>{const p=P.find(x=>x.id==i),q=cart[i];n+=q;t+=q*p.p;return '<div class="it"><img src="'+p.img+'" alt=""><div>'+p.n+'<br><b>'+fmt(p.p)+'</b><div class="q"><button onclick="chg('+p.id+',-1)">&minus;</button>'+q+'<button onclick="chg('+p.id+',1)">+</button></div></div></div>'}).join(""):'<p class="mt">Your cart is empty.</p>';
+  $("#cnt").textContent=n;$("#tt").textContent=fmt(t);
+  const lines=ids.map(i=>{const p=P.find(x=>x.id==i);return "- "+cart[i]+" x "+p.n+" ("+fmt(p.p*cart[i])+")"});
+  const msg="Hello Marvorel, I would like to order:\n"+lines.join("\n")+"\nTotal: "+fmt(t)+"\nPlease confirm availability.";
+  $("#send").href="https://wa.me/"+WA+"?text="+encodeURIComponent(ids.length?msg:"Hello Marvorel, I have a question.");
+}
+function open_(){$("#dr").classList.add("open");$("#ov").classList.add("open")}
+function close_(){$("#dr").classList.remove("open");$("#ov").classList.remove("open")}
+$("#openCart").onclick=open_;$("#cl").onclick=close_;$("#ov").onclick=close_;
+draw();upd();
+</script></body></html>

@@ -1,0 +1,6 @@
+Photos from Unsplash (free licence, https://unsplash.com/license):
+market: https://unsplash.com/photos/variety-of-fresh-vegetables-and-bread-on-display-MeR8OzDWdxE
+prep:   https://unsplash.com/photos/meal-prep-containers-with-healthy-food-lMcRyBx4G50
+cook:   https://unsplash.com/photos/a-woman-stirring-a-pot-with-a-wooden-spoon-eS_Y2MFncjo
+table:  https://unsplash.com/photos/white-plates-with-assorted-foods-Q_Moi2xjieU
+Replace with the client's own food photos when available.

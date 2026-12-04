@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brightline Cleaning | Home and office cleaners in Leeds</title>
+<meta name="description" content="Residential and commercial cleaning across Leeds and West Yorkshire. Free estimate in 60 seconds, insured and vetted teams, no long contracts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#3a8f94;--tealhi:#2f7c81;--dark:#12353b;--ink:#16282c;--mute:#667579;--grey:#f4f5f5;--mint:#e6faf7;--line:#e4e9e9;--r:14px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.65 Urbanist,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-weight:800;line-height:1.1;letter-spacing:-.025em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;gap:8px;justify-content:center;padding:13px 26px;border-radius:999px;font:800 13px Urbanist,sans-serif;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;color:#fff;border:0;cursor:pointer;background:linear-gradient(90deg,var(--dark),var(--teal));transition:.2s}
+.btn:hover{filter:brightness(1.15)}
+.btn.teal{background:var(--teal)}
+.btn.line{background:transparent;border:1.5px solid rgba(255,255,255,.45)}
+.btn.line:hover{background:rgba(255,255,255,.12)}
+
+/* top bar */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 0 18px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:24px;color:var(--dark);letter-spacing:-.02em}
+.logo i{width:34px;height:34px;border-radius:50%;border:3px solid var(--teal);position:relative}
+.logo i::after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--teal);clip-path:polygon(0 60%,100% 25%,100% 100%,0 100%)}
+.info{display:flex;gap:34px}
+.info div{display:flex;gap:10px;align-items:center;font-size:12px;line-height:1.3;color:var(--mute)}
+.info b{display:block;color:var(--ink);font-size:13px}
+.info svg{width:22px;height:22px;stroke:var(--teal);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* floating nav */
+.navbar{position:relative;z-index:5;max-width:1000px;margin:0 auto -30px;background:#fff;border-radius:var(--r);box-shadow:0 8px 28px rgba(18,53,59,.12);display:flex;align-items:center;justify-content:center;gap:38px;padding:14px 28px;font-weight:700;font-size:14px}
+.navbar a{text-decoration:none}
+.navbar a:hover,.navbar a.on{color:var(--teal)}
+.navbar .btn{padding:10px 22px;font-size:12px;color:#fff}
+.navbar .btn:hover{color:#fff}
+
+/* hero */
+.hero{position:relative;border-radius:6px;overflow:hidden;min-height:560px;color:#fff;background:#1c3b41}
+.hero::after{content:"";position:absolute;inset:0;background:url("https://images.unsplash.com/photo-1758523670739-0d26a3ee976d?auto=format&fit=crop&w=1600&q=75") 30% 35%/cover no-repeat;transform:scaleX(-1)}
+.hero::before{z-index:1;content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,53,59,.96) 0%,rgba(18,53,59,.86) 36%,rgba(18,53,59,.15) 66%,rgba(18,53,59,0) 100%)}
+.hero .in{position:relative;z-index:2;padding:96px 0 150px;max-width:520px;margin-left:max(24px,calc((100vw - 1180px)/2 + 24px))}
+.hero h1{font-size:clamp(40px,5vw,60px);margin-bottom:18px}
+.hero p{color:#cfe2e1;font-size:16px;max-width:27em;margin-bottom:26px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.hero .ctas .btn:first-child{background:var(--teal)}
+.vid{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.1);backdrop-filter:blur(6px);border-radius:12px;padding:10px 20px 10px 10px;max-width:360px}
+.vid .th{width:96px;height:64px;border-radius:8px;background:url("https://images.unsplash.com/photo-1581578949510-fa7315c4c350?auto=format&fit=crop&w=300&q=70") center/cover;position:relative;flex:none}
+.vid .th::after{content:"";position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%233a8f94'/%3E%3C/svg%3E") center/18px no-repeat}
+.vid b{font-size:15px;display:block;line-height:1.2}
+.vid span{font-size:12.5px;color:#cfe2e1;line-height:1.35;display:block;margin-top:3px}
+
+/* estimate */
+.est{position:relative;z-index:6;max-width:1000px;margin:-96px auto 0;padding:0 24px}
+.est form{background:#fff;border-radius:var(--r);box-shadow:0 14px 44px rgba(18,53,59,.16);padding:26px 30px 28px;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:14px}
+.est h3{grid-column:1/-1;font-size:23px;margin-bottom:2px}
+input,select{font:600 14px Urbanist,sans-serif;padding:13px 20px;border:1.5px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);width:100%}
+input::placeholder{color:#8a9699}
+input:focus,select:focus{outline:2px solid var(--teal);outline-offset:1px}
+
+/* proof band */
+.proof{background:var(--grey);margin-top:-60px;padding:110px 0 36px}
+.proof .wrap{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;max-width:1000px}
+.rate{text-align:center;font-weight:800;font-size:14px;line-height:1.3}
+.rate .st{color:#f2a62c;letter-spacing:4px;font-size:16px;margin-bottom:4px}
+.marks{display:flex;gap:30px;color:#7c8b8e;font-weight:800;font-size:13px;flex-wrap:wrap;padding:0 28px;border-inline:1px solid #dbe1e1}
+.marks span{display:flex;align-items:center;gap:8px}
+.marks svg{width:22px;height:22px;stroke:#7c8b8e;fill:none;stroke-width:2}
+.back{display:flex;align-items:center;gap:12px;font-weight:800;font-size:13px;line-height:1.3;max-width:190px}
+.back svg{width:30px;height:30px;stroke:var(--teal);fill:none;stroke-width:1.8;flex:none}
+
+/* sections */
+section{padding:84px 0}
+.eyebrow{color:var(--teal);font-size:13px;font-weight:700;margin-bottom:10px}
+.ctr{text-align:center;max-width:620px;margin:0 auto 44px}
+.ctr h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:12px}
+.ctr p{color:var(--mute);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:900px;margin:0 auto}
+.card{background:#f7f8f8;border-radius:10px;overflow:hidden;text-align:center;padding-bottom:30px}
+.card.hi{background:var(--mint)}
+.card .ph{height:150px;background-size:cover;background-position:center}
+.card .ic{width:52px;height:52px;border-radius:50%;background:var(--teal);margin:-26px auto 14px;display:grid;place-items:center;position:relative;border:4px solid #fff}
+.card .ic svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{color:var(--mute);font-size:14px;padding:0 26px}
+.after{text-align:center;color:var(--mute);font-size:13.5px;margin:34px auto 20px;max-width:520px}
+.after-btn{text-align:center}
+
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;max-width:1000px}
+.about h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:16px}
+.about p{color:var(--mute);margin-bottom:20px}
+.ticks{list-style:none;padding:0;display:grid;gap:12px;margin-bottom:28px}
+.ticks li{display:flex;gap:12px;font-weight:700;font-size:15px}
+.ticks li::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233a8f94' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/13px no-repeat}
+.about .pic{position:relative}
+.about .pic img{width:100%;aspect-ratio:4/4.4;object-fit:cover;border-radius:var(--r)}
+.about .pic .tag{position:absolute;left:-24px;bottom:30px;background:#fff;border-radius:12px;padding:14px 18px;box-shadow:0 12px 30px rgba(18,53,59,.18);font-size:13px;color:var(--mute);line-height:1.35}
+.about .pic .tag b{display:block;font-size:26px;color:var(--teal);line-height:1.1}
+
+.svc{background:var(--grey)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:1000px;margin:0 auto}
+.s{background:#fff;border-radius:12px;padding:26px 22px}
+.s h3{font-size:18px;margin-bottom:8px}
+.s p{font-size:14px;color:var(--mute);margin-bottom:14px}
+.s b{font-size:14px;color:var(--teal)}
+
+.rv{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1000px;margin:0 auto}
+.rv figure{border:1.5px solid var(--line);border-radius:12px;padding:26px}
+.rv .st{color:#f2a62c;letter-spacing:3px}
+.rv p{margin:10px 0 16px;font-size:15px}
+.rv figcaption{font-size:13.5px;color:var(--mute)}
+.rv figcaption b{display:block;color:var(--ink)}
+
+.cta{background:linear-gradient(100deg,var(--dark),var(--teal));color:#fff;border-radius:18px;padding:52px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;max-width:1000px;margin:0 auto}
+.cta h2{font-size:clamp(26px,3.2vw,36px);margin-bottom:6px}
+.cta p{color:#d3e6e5}
+.cta .btn{background:#fff;color:var(--dark)}
+
+footer{padding:50px 0 28px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;margin-bottom:26px}
+footer h4{color:var(--ink);margin-bottom:8px;font-size:15px}
+footer a{text-decoration:none;display:block;padding:2px 0}
+footer a:hover{color:var(--teal)}
+.demo{font-size:12.5px;padding-top:18px;border-top:1px solid var(--line)}
+
+@media(max-width:960px){
+ .info{display:none}
+ .navbar{gap:18px;padding:12px 16px;font-size:13px;margin-bottom:-24px;overflow-x:auto;justify-content:flex-start;white-space:nowrap;margin-inline:16px}
+ .hero .in{padding:70px 0 140px;margin-left:24px;margin-right:24px}
+ .hero::before{background:linear-gradient(180deg,rgba(18,53,59,.92),rgba(18,53,59,.8))}
+ .est form{grid-template-columns:1fr 1fr}
+ .est form .btn{grid-column:1/-1}
+ .steps,.grid4,.rv,.fg{grid-template-columns:1fr 1fr}
+ .about .wrap{grid-template-columns:1fr;gap:40px}
+ .about .pic .tag{left:12px}
+ .marks{border:0;padding:0}
+}
+@media(max-width:600px){
+ .steps,.grid4,.rv,.fg,.est form{grid-template-columns:1fr}
+ section{padding:60px 0}
+ .proof .wrap{justify-content:center}
+ .cta{padding:34px 26px}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+ <div class="topbar">
+  <a class="logo" href="#"><i></i>Brightline</a>
+  <div class="info">
+   <div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>hello@brightline.example<b>Email us</b></span></div>
+   <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Mon&ndash;Sat 7am&ndash;7pm<b>Opening hours</b></span></div>
+   <div><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg><span>0113 496 0217<b>Call anytime</b></span></div>
+  </div>
+ </div>
+</div>
+
+<nav class="navbar">
+ <a class="on" href="#">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#estimate">Contact</a>
+ <a class="btn" href="#estimate">Book now</a>
+</nav>
+
+<div class="wrap" style="padding:0 12px">
+<div class="hero">
+ <div class="in">
+  <h1>Spotless Spaces,<br>Every Single Time</h1>
+  <p>Vetted, uniformed cleaners for homes, offices and rentals across Leeds. Fixed prices and a free re-clean if anything is missed.</p>
+  <div class="ctas"><a class="btn" href="#estimate">Get started &rarr;</a><a class="btn line" href="tel:01134960217">0113 496 0217</a></div>
+  <div class="vid"><div class="th"></div><div><b>Insured &amp; Trusted</b><span>Fully insured teams. Same faces every visit. No long contracts.</span></div></div>
+ </div>
+</div>
+</div>
+
+<div class="est" id="estimate">
+ <form onsubmit="event.preventDefault();this.innerHTML='<h3>Thanks, we will text you your estimate shortly. (Demo form: nothing was sent.)</h3>'">
+  <h3>Get your free estimate today</h3>
+  <input required placeholder="Your name" autocomplete="name">
+  <input required type="tel" placeholder="Mobile number" autocomplete="tel">
+  <select aria-label="Service type"><option>Service type</option><option>Home cleaning</option><option>Deep clean</option><option>End of tenancy</option><option>Office cleaning</option><option>Airbnb turnover</option></select>
+  <button class="btn" type="submit">Book appointment</button>
+ </form>
+</div>
+
+<div class="proof"><div class="wrap">
+ <div class="rate"><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div>Over 340 five-star<br>customer ratings!</div>
+ <div class="marks">
+  <span><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6z"/></svg>Fully insured</span>
+  <span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg>DBS checked</span>
+  <span><svg viewBox="0 0 24 24"><path d="M12 21c-4-3-7-6-7-10a7 7 0 0114 0c0 4-3 7-7 10z"/></svg>Eco products</span>
+ </div>
+ <div class="back"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l3 3 5-6"/></svg>Not happy? We re-clean free within 48 hours.</div>
+</div></div>
+
+<section id="how"><div class="wrap">
+ <div class="ctr"><p class="eyebrow">How it works</p><h2>Your Brightline Cleaning Journey</h2><p>Three simple steps from first message to a spotless finish.</p></div>
+ <div class="steps">
+  <div class="card"><div class="ph" style="background-image:url('https://images.unsplash.com/photo-1647381518264-97ff1835026f?auto=format&fit=crop&w=500&q=70')"></div><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></div><h3>Book Your Service</h3><p>Tell us your postcode, property size and what you need. We text a fixed price.</p></div>
+  <div class="card hi"><div class="ph" style="background-image:url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=500&q=70')"></div><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800z"/></svg></div><h3>Clean with Care</h3><p>A uniformed team arrives on time with every product and tool, and gets to work.</p></div>
+  <div class="card"><div class="ph" style="background-image:url('https://images.unsplash.com/photo-1740657254989-42fe9c3b8cce?auto=format&fit=crop&w=500&q=70')"></div><div class="ic"><svg viewBox="0 0 24 24"><path d="M7 11v9H4v-9zM7 11l4-8c2 0 3 1 3 3l-.5 3H19a2 2 0 012 2.200l-1 6A2 2 0 0118 20H7"/></svg></div><h3>Enjoy the Shine</h3><p>Relax in a fresh space. Anything missed? We come back and fix it for free.</p></div>
+ </div>
+ <p class="after">Prefer to talk it through? Call us and we'll walk you through the process in two minutes.</p>
+ <div class="after-btn"><a class="btn" href="#estimate">Book my cleaning &rarr;</a></div>
+</div></section>
+
+<section class="about" id="about"><div class="wrap">
+ <div>
+  <p class="eyebrow">About Brightline</p>
+  <h2>Reliable Cleaning, Effortless Results</h2>
+  <p>Brightline started in 2016 with one van and a handful of local customers. Today our vetted teams clean homes, offices and short-let properties across Leeds and West Yorkshire, and we still answer our own phones.</p>
+  <ul class="ticks"><li>Same team on every visit</li><li>Fixed quotes, no hidden extras</li><li>Eco-friendly products and equipment included</li></ul>
+  <a class="btn" href="#estimate">Get a free quote &rarr;</a>
+ </div>
+ <div class="pic">
+  <img src="https://images.unsplash.com/photo-1580256081112-e49377338b7f?auto=format&fit=crop&w=800&q=75" alt="Hotel corridor with a housekeeping cart" loading="lazy">
+  <div class="tag"><b>9,200+</b>cleans completed</div>
+ </div>
+</div></section>
+
+<section class="svc" id="services"><div class="wrap">
+ <div class="ctr"><p class="eyebrow">Our services</p><h2>Cleaning for Every Kind of Space</h2><p>Transparent starting prices. Your fixed quote follows a short chat.</p></div>
+ <div class="grid4">
+  <div class="s"><h3>Home cleaning</h3><p>Weekly, fortnightly or monthly visits by the same team.</p><b>from &pound;17/hr</b></div>
+  <div class="s"><h3>Deep cleaning</h3><p>Ovens, limescale, grout and skirting boards. A full reset.</p><b>from &pound;190</b></div>
+  <div class="s"><h3>End of tenancy</h3><p>Agent-ready checklist clean with a free re-clean guarantee.</p><b>from &pound;160</b></div>
+  <div class="s"><h3>Office &amp; commercial</h3><p>Out-of-hours cleaning, kitchens, washrooms and communal areas.</p><b>custom quote</b></div>
+ </div>
+</div></section>
+
+<section id="reviews"><div class="wrap">
+ <div class="ctr"><p class="eyebrow">Reviews</p><h2>What Leeds Customers Say</h2></div>
+ <div class="rv">
+  <figure><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>Our office has never looked better. They work evenings and nobody has ever had to chase them.</p><figcaption><b>Daniel R.</b>Operations manager, Holbeck</figcaption></figure>
+  <figure><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>End of tenancy clean. The agent checked every room and found nothing. Deposit back in full.</p><figcaption><b>Aisha K.</b>Headingley</figcaption></figure>
+  <figure><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>I run three Airbnbs and they have turned every one around on time since January.</p><figcaption><b>Tom W.</b>Chapel Allerton</figcaption></figure>
+ </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+ <div class="cta"><div><h2>Ready for a cleaner week?</h2><p>Send your postcode and we'll text you a fixed estimate today.</p></div><a class="btn" href="#estimate">Get my estimate &rarr;</a></div>
+</div></section>
+
+<footer><div class="wrap">
+ <div class="fg">
+  <div><h4>Brightline Cleaning</h4><p>Home and commercial cleaning across Leeds and West Yorkshire. Insured and DBS-checked.</p></div>
+  <div><h4>Services</h4><a href="#services">Home cleaning</a><a href="#services">Deep cleaning</a><a href="#services">End of tenancy</a><a href="#services">Commercial</a></div>
+  <div><h4>Areas</h4><a href="#">Leeds</a><a href="#">Headingley</a><a href="#">Roundhay</a><a href="#">Wakefield</a></div>
+  <div><h4>Contact</h4><a href="tel:01134960217">0113 496 0217</a><a href="#">hello@brightline.example</a><span>Mon&ndash;Sat 7am&ndash;7pm</span></div>
+ </div>
+ <p class="demo">Concept demo website for a fictional company, created as a design example. Layout inspired by a Pinterest cleaning-site reference. Photos from Unsplash.</p>
+</div></footer>
+
+</body>
+</html>

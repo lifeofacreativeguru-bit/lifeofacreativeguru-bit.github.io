@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EPRON | Old tech. New life.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--g:#04100b;--sand:#efe6d4;--clay:#c8471f;--ink:#14120e;--lime:#c9f26b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Bricolage Grotesque',sans-serif;background:var(--g);color:#eef3ee;overflow-x:hidden}
+.mono{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+nav{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;justify-content:space-between;padding:22px 4vw;mix-blend-mode:difference;color:#fff}
+nav b{font-weight:800;font-size:22px;letter-spacing:-.02em}
+nav span{align-self:center}
+/* hero scrub */
+#hero{height:700vh;position:relative}
+#hero .pin{position:sticky;top:0;height:100vh;overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at 55% 50%,transparent 35%,#04100bcc 100%),linear-gradient(90deg,#04100bdd,transparent 45%)}
+.h1{position:absolute;left:4vw;top:50%;transform:translateY(-50%);font-weight:800;font-size:clamp(56px,10vw,170px);line-height:.82;letter-spacing:-.05em;will-change:transform,opacity}
+.h1 i{font-family:'Instrument Serif',serif;font-weight:400;letter-spacing:-.02em;color:var(--lime)}
+.call{position:absolute;max-width:260px;opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.call.on{opacity:1;transform:none}
+.call .mono{color:var(--lime);display:block;margin-bottom:8px}
+.call p{font-family:'Instrument Serif',serif;font-size:clamp(22px,2.2vw,34px);line-height:1.05}
+.pt{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 6px #c9f26b33}
+.lede{position:absolute;left:4vw;bottom:8vh;max-width:380px;font-size:17px;line-height:1.45;color:#b8c9bd;transition:opacity .4s}
+.endline{position:absolute;right:4vw;bottom:8vh;text-align:right;font-weight:800;font-size:clamp(40px,6vw,100px);line-height:.88;letter-spacing:-.04em;opacity:0}
+.endline i{font-family:'Instrument Serif',serif;font-weight:400;color:var(--lime)}
+/* doors : stacked cards on sand */
+#doors{background:var(--sand);color:var(--ink);padding:18vh 4vw 12vh;position:relative}
+#doors h2{font-weight:800;font-size:clamp(40px,7vw,120px);letter-spacing:-.045em;line-height:.88;max-width:11em}
+#doors h2 i{font-family:'Instrument Serif',serif;font-weight:400;color:var(--clay)}
+.stack{margin-top:12vh}
+.card{position:sticky;top:12vh;display:grid;grid-template-columns:1.1fr 1fr;gap:4vw;align-items:end;min-height:62vh;border-radius:28px;padding:3.5vw;margin-bottom:5vh;box-shadow:0 30px 60px -30px #0006}
+.card:nth-child(1){background:var(--clay);color:#fff2e6}
+.card:nth-child(2){background:#14120e;color:var(--sand);top:15vh}
+.card:nth-child(3){background:var(--lime);color:#14200a;top:18vh}
+.card h3{font-weight:800;font-size:clamp(34px,5.4vw,92px);line-height:.9;letter-spacing:-.04em}
+.card h3 i{font-family:'Instrument Serif',serif;font-weight:400}
+.card p{font-size:18px;line-height:1.4;max-width:30em;margin-bottom:22px}
+.card a{display:inline-block;color:inherit;text-decoration:none;border:1.5px solid currentColor;border-radius:99px;padding:13px 24px;font-weight:500}
+.card .mono{position:absolute;top:3.5vw;right:3.5vw;opacity:.7}
+/* numbers */
+#nums{background:#f7f4ee;color:var(--ink);padding:18vh 4vw}
+#nums h2{font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(40px,6.5vw,110px);line-height:.95;letter-spacing:-.02em;max-width:13em}
+#nums h2 b{font-family:'Bricolage Grotesque';font-weight:800;letter-spacing:-.04em}
+.row{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12vh;border-top:2px solid var(--ink)}
+.row div{padding:22px 2vw 0 0}
+.row strong{display:block;font-weight:800;font-size:clamp(70px,11vw,190px);letter-spacing:-.06em;line-height:.9}
+.row span{display:block;margin-top:10px}
+.row em{display:block;margin-top:6px;color:#8a8576;font-style:normal;font-size:13px}
+footer{background:var(--ink);color:var(--sand);padding:16vh 4vw 6vh}
+footer h2{font-weight:800;font-size:clamp(56px,14vw,250px);line-height:.8;letter-spacing:-.06em}
+footer h2 i{font-family:'Instrument Serif',serif;font-weight:400;color:var(--clay)}
+footer .f{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:10vh;color:#9a917f}
+@media(max-width:800px){.h1{top:22%;font-size:21vw}.lede{bottom:5vh;font-size:14px;max-width:88vw}.call{left:6vw!important;top:auto!important;bottom:22vh;max-width:70vw}.endline{right:6vw;bottom:6vh}.card{min-height:50vh;padding:6vw}.card .mono{position:static;margin-bottom:12px;display:block}nav span{display:none}.f{flex-direction:column}.card{grid-template-columns:1fr}.row{grid-template-columns:1fr}.call{max-width:150px}}
+</style></head><body>
+<nav><b>epron</b><span class="mono">Design concept by Brayn Adegboyega</span></nav>
+
+<section id="hero"><div class="pin">
+ <canvas id="cv"></canvas><div class="vig"></div>
+ <div class="h1" id="h1">Old tech.<br><i>New life.</i></div>
+ <p class="lede" id="lede">A non profit set up by electrical and electronic producers in Nigeria. Our mission: an industry led, regulatory compliant platform using circular economy approaches for the environmentally sound management of e-waste.</p>
+ <div class="call" id="k1" style="left:62%;top:14%"><span class="mono">Take back</span><p>Products come back from users</p></div>
+ <div class="call" id="k2" style="left:68%;top:38%"><span class="mono">Treatment</span><p>Handled to set regulatory standards</p></div>
+ <div class="call" id="k3" style="left:12%;top:64%"><span class="mono">Responsibility</span><p>Producers carry the obligation</p></div>
+ <div class="endline" id="end">It never becomes<br><i>waste.</i></div>
+</div></section>
+
+<section id="doors">
+ <h2>Who we work <i>with.</i></h2>
+ <div class="stack">
+  <div class="card"><span class="mono">Producers and importers</span><h3>You make or import it.<br><i>We carry it back.</i></h3><div><p>EPRON implements Extended Producer Responsibility for electrical and electronic producers, handling product take back and treatment to regulatory standards.</p><a href="#">Register as a producer</a></div></div>
+  <div class="card"><span class="mono">Everyone with old devices</span><h3>Old device at home?<br><i>Return it properly.</i></h3><div><p>Take your e-waste to an EPRON approved point so it is managed in an environmentally sound way.</p><a href="#">Find a drop off point</a></div></div>
+  <div class="card"><span class="mono">Collectors and recyclers</span><h3>Treat it right.<br><i>To the standard.</i></h3><div><p>Collectors and recyclers work with EPRON to treat products according to regulatory standards.</p><a href="#">Apply to join</a></div></div>
+ </div>
+</section>
+
+<section id="nums">
+ <h2>The <b>benchmark</b> for producer obligation in Africa.</h2>
+ <div class="row">
+  <div><strong>00</strong><span class="mono">Tonnes collected</span><em>EPRON's real figure goes here</em></div>
+  <div><strong>00</strong><span class="mono">Accredited centres</span><em>EPRON's real figure goes here</em></div>
+  <div><strong>00</strong><span class="mono">Registered producers</span><em>EPRON's real figure goes here</em></div>
+ </div>
+</section>
+
+<footer><h2>Give it<br>a <i>next life.</i></h2>
+ <div class="f mono"><span>13b Ikorodu Road, Maryland, Lagos</span><span>info@epron.org.ng</span><span>+234 906 193 5560</span></div>
+ <div class="f mono" style="margin-top:3vh"><span>Efficiency · Integrity · Innovation · Service</span><span>Concept page, not an official EPRON site</span></div>
+</footer>
+
+<script>
+const N=190,imgs=[],cv=document.getElementById('cv'),cx=cv.getContext('2d');
+const $=id=>document.getElementById(id),cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+for(let i=0;i<N;i++){const m=new Image();m.src=`frames/f${String(i).padStart(3,'0')}.jpg`;imgs.push(m)}
+function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio}
+addEventListener('resize',size);size();
+function draw(i){const m=imgs[i];if(!m.complete||!m.naturalWidth)return;
+ const W=cv.width,H=cv.height,s=Math.max(W/m.naturalWidth,H/m.naturalHeight)*1.04,w=m.naturalWidth*s,h=m.naturalHeight*s;
+ const px=W<H?W/2-.62*w:(W-w)/2+W*.08;cx.drawImage(m,px,(H-h)/2,w,h)}
+const hero=$('hero');let last=-1;
+function loop(){
+ const r=hero.getBoundingClientRect(),p=cl(-r.top/(r.height-innerHeight));
+ const f=Math.round(p*(N-1));if(f!==last){draw(f);last=f}
+ $('h1').style.opacity=1-cl((p-.05)/.12);$('h1').style.transform=`translateY(calc(-50% - ${p*200}px))`;
+ $('lede').style.opacity=1-cl((p-.03)/.08);
+ $('k1').classList.toggle('on',p>.2&&p<.42);
+ $('k2').classList.toggle('on',p>.42&&p<.62);
+ $('k3').classList.toggle('on',p>.62&&p<.8);
+ $('end').style.opacity=cl((p-.86)/.1);
+ requestAnimationFrame(loop)}
+imgs[0].onload=()=>{last=-1};loop();
+const _y=new URLSearchParams(location.search).get('y');if(_y)addEventListener('load',()=>setTimeout(()=>scrollTo(0,+_y),50));
+</script></body></html>

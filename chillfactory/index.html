@@ -1,0 +1,133 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chillfactory Catering &amp; Events, Oakland (design concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#061427;--ice:#bfe9ff;--cyan:#3ac8ff;--hot:#ff6a1a;--lemon:#ffd23f;--cream:#fff8ee}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--navy);overflow-x:hidden}
+body{background:var(--navy);color:var(--cream);font-family:'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#track{height:1000vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--navy)}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;will-change:opacity,transform}
+.bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,20,39,.55),rgba(6,20,39,.35) 40%,rgba(6,20,39,.85))}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:2}
+.nav{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;z-index:8;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.logo{font-family:Bungee,sans-serif;font-size:22px;letter-spacing:.02em;background:linear-gradient(180deg,#fff,#7fd6ff 60%,#2aa9e6);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
+.nav span{opacity:.85}
+.layer{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 6vw;opacity:0;pointer-events:none;z-index:5;will-change:opacity,transform}
+.layer.c{align-items:center;text-align:center}
+.kick{font-size:12px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--lemon);margin-bottom:16px}
+h1,h2{font-family:Bungee,sans-serif;font-weight:400;line-height:.95;text-transform:uppercase}
+h1{font-size:clamp(60px,min(19vw,26vh),300px);background:linear-gradient(180deg,#fff 10%,#bfe9ff 55%,#4cc3ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 0 rgba(0,40,80,.45)) drop-shadow(0 0 40px rgba(110,210,255,.35))}
+h2{font-size:clamp(38px,min(8vw,11vh),120px)}
+h2 em{font-style:normal;color:var(--hot)}
+p.lead{margin-top:clamp(12px,2.6vh,22px);max-width:540px;font-size:clamp(14px,1.5vw,18px);line-height:1.6;color:rgba(255,248,238,.88)}
+.sub{font-size:clamp(13px,1.6vw,20px);letter-spacing:.3em;text-transform:uppercase;margin-top:14px;color:var(--ice);font-weight:700}
+.hint{position:absolute;left:0;right:0;bottom:6vh;text-align:center;z-index:6;font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:rgba(255,255,255,.8);font-weight:700}
+.hint:after{content:"";display:block;width:1px;height:34px;margin:10px auto 0;background:linear-gradient(#fff,transparent);animation:dr 1.8s infinite}
+@keyframes dr{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.menu{position:absolute;left:0;top:57%;display:flex;gap:2vw;padding-left:6vw;will-change:transform;z-index:5;opacity:0}
+.mc{flex:0 0 min(64vw,320px);height:min(42vh,400px);border-radius:18px;background:#102640 var(--img) center/cover;position:relative;overflow:hidden;border:2px solid rgba(191,233,255,.55);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.mc:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(6,20,39,.92))}
+.mc b{position:absolute;left:16px;right:16px;bottom:16px;z-index:2;font-family:Bungee;font-weight:400;font-size:22px;line-height:1.05;text-transform:uppercase}
+.mc u{position:absolute;left:16px;top:14px;z-index:2;text-decoration:none;background:var(--hot);color:#fff;font-size:11px;font-weight:700;letter-spacing:.14em;padding:5px 10px;border-radius:99px;text-transform:uppercase}
+.list{margin-top:22px;display:grid;gap:10px;font-size:clamp(15px,1.7vw,20px);font-weight:700}
+.list div:before{content:"\2744";color:var(--cyan);margin-right:12px}
+.stk{display:flex;gap:clamp(12px,3vw,34px);margin-top:28px;align-items:center;flex-wrap:wrap;justify-content:center}
+.stk svg{width:min(26vw,210px);height:auto;filter:drop-shadow(0 12px 18px rgba(0,0,0,.5));will-change:transform}
+.addr{margin-top:20px;font-size:clamp(14px,1.5vw,17px);line-height:1.7;color:rgba(255,248,238,.9)}
+.addr b{color:var(--lemon)}
+form{pointer-events:auto;margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(560px,88vw)}
+form .w{grid-column:1/-1}
+input,select,textarea{background:rgba(6,20,39,.75);border:1.5px solid rgba(191,233,255,.5);color:#fff;padding:13px 14px;font:500 14px 'DM Sans';border-radius:10px;width:100%;outline:none}
+textarea{height:60px;resize:none}
+input:focus,select:focus,textarea:focus{border-color:var(--hot)}
+button{background:linear-gradient(180deg,#ff8a3d,#ff5a0f);color:#fff;border:0;padding:15px 20px;font:700 14px 'DM Sans';letter-spacing:.14em;text-transform:uppercase;border-radius:10px;cursor:pointer}
+.ok{display:none;font-size:13px;background:rgba(255,106,26,.22);border-left:3px solid var(--hot);padding:10px 12px;border-radius:4px}
+.note{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:10px;letter-spacing:.14em;color:rgba(255,255,255,.45);z-index:9;pointer-events:none;padding:0 4vw}
+.bar{position:absolute;left:0;top:0;height:3px;background:linear-gradient(90deg,var(--cyan),var(--hot));z-index:9}
+@media(max-width:700px){.nav span{display:none}form{grid-template-columns:1fr}}
+</style></head><body>
+<div id="track"><div class="stage">
+<div class="bg" id="b0" style="background-image:url(img/hot.jpg);opacity:1"></div>
+<div class="bg" id="b1" style="background-image:url(img/cater.jpg)"></div>
+<div class="bg" id="b2" style="background-image:url(img/night.jpg)"></div>
+<canvas id="c"></canvas><div class="bar" id="bar"></div>
+<div class="nav"><div class="logo">Chillfactory</div><span>Catering &amp; Events &middot; Oakland, CA</span></div>
+
+<div class="layer" id="L0"><div class="kick">Oakland, California</div><h1>Chill.</h1><div class="sub">Catering &amp; Events</div></div>
+<div class="hint" id="hint">Scroll to melt the ice</div>
+
+<div class="layer" id="L1"><div class="kick">Then comes the heat</div><h2>Cold name.<br><em>Hot plates.</em></h2><p class="lead">Seafood loaded waffle fries, Cajun seafood buckets, glazed wings and ribs. Made fresh and packed to travel.</p></div>
+
+<div class="layer" id="L2" style="justify-content:flex-start;padding-top:15vh"><div class="kick">The menu</div><h2>Pick your <em>heat.</em></h2></div>
+<div class="menu" id="menu">
+<div class="mc" style="--img:url(img/m1.jpg)"><u>Weekend favourite</u><b>Seafood loaded fries</b></div>
+<div class="mc" style="--img:url(img/m2.jpg)"><u>Signature</u><b>Cajun shrimp</b></div>
+<div class="mc" style="--img:url(img/m3.jpg)"><u>Glazed</u><b>Sticky wings</b></div>
+<div class="mc" style="--img:url(img/m4.jpg)"><u>Smoky</u><b>Fire-kissed ribs</b></div>
+<div class="mc" style="--img:url(img/m5.jpg)"><u>Seafood bucket</u><b>Crab and the boil</b></div>
+</div>
+
+<div class="layer" id="L3"><div class="kick">Catering &amp; events</div><h2>We bring<br>the <em>party.</em></h2><p class="lead">Personal chef, private events and catering for any crowd.</p><div class="list"><div>Birthday catering</div><div>Private events</div><div>Personal chef</div></div></div>
+
+<div class="layer c" id="L4"><div class="kick">Brand concept</div><h2>Take the <em>chill</em> home.</h2><div class="stk" id="stk">
+<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="#fff"/><circle cx="100" cy="100" r="88" fill="#0a2a4d"/><circle cx="100" cy="100" r="60" fill="none" stroke="#3ac8ff" stroke-width="3"/><path id="ar" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0" fill="none"/><text font-family="Bungee" font-size="15" fill="#fff" letter-spacing="3"><textPath href="#ar" startOffset="0">CHILLFACTORY ★ OAKLAND CA ★ </textPath></text><text x="100" y="122" text-anchor="middle" font-size="58" fill="#bfe9ff">&#10052;</text></svg>
+<svg viewBox="0 0 200 200"><rect x="6" y="30" width="188" height="140" rx="26" fill="#fff"/><rect x="14" y="38" width="172" height="124" rx="20" fill="#ff5a0f"/><text x="100" y="92" text-anchor="middle" font-family="Bungee" font-size="34" fill="#fff">CHILL</text><text x="100" y="132" text-anchor="middle" font-family="Bungee" font-size="30" fill="#ffd23f">OUT. EAT UP.</text></svg>
+<svg viewBox="0 0 200 200"><path d="M100 8 C150 8 192 50 192 100 C192 150 150 192 100 192 C50 192 8 150 8 100 C8 50 50 8 100 8Z" fill="#fff"/><path d="M100 16 C146 16 184 54 184 100 C184 146 146 184 100 184 C54 184 16 146 16 100 C16 54 54 16 100 16Z" fill="#ffd23f"/><text x="100" y="96" text-anchor="middle" font-family="Bungee" font-size="44" fill="#061427">COLD</text><text x="100" y="138" text-anchor="middle" font-family="Bungee" font-size="30" fill="#ff5a0f">NAME. HOT</text></svg>
+</div><p class="lead" style="margin-inline:auto">Logo and sticker art for takeout bags, lids and boxes, so every order turns into free advertising.</p></div>
+
+<div class="layer" id="L5"><div class="kick">Find the Chill</div><h2>Book <em>us.</em></h2><div class="addr"><b>10715 MacArthur Blvd</b>, Oakland, CA 94605<br>Thursday to Sunday &middot; 11:30am to 5pm<br><span style="opacity:.7">Hours can change with bookings. Mobile catering available.</span></div>
+<form id="f"><input class="w" placeholder="Your name" required><input type="date"><input type="number" placeholder="Guests"><select class="w"><option>Birthday catering</option><option>Private event</option><option>Personal chef</option><option>Weekend order</option></select><textarea class="w" placeholder="Tell the chef what you need"></textarea><button class="w">Request a quote</button><div class="ok w" id="ok">Concept demo: this is where the request would go straight to the chef.</div></form></div>
+<div class="note">Design concept by Creative Guru Studio for Chillfactory. Not an official website. Photos: Pexels.</div>
+</div></div>
+<script>
+const $=id=>document.getElementById(id),clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=x=>{x=clamp(x);return x*x*(3-2*x)},lerp=(a,b,t)=>a+(b-a)*t;
+const cv=$('c'),ctx=cv.getContext('2d');let W,H,D;const ice=new Image();ice.src='img/ice.jpg';let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const drips=[],NDR=46;for(let i=0;i<NDR;i++)drips.push({x:(i+rnd()*.8)/NDR,w:.012+rnd()*.03,d:rnd()*.25,v:.6+rnd()*.7});
+const flakes=[];for(let i=0;i<120;i++)flakes.push({x:rnd(),y:rnd(),r:1+rnd()*2.6,s:.04+rnd()*.12,ph:rnd()*6.28});
+const steam=[];for(let i=0;i<40;i++)steam.push({x:rnd(),y:rnd(),r:30+rnd()*70,s:.02+rnd()*.05,ph:rnd()*6.28});
+function size(){D=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*D;cv.height=H*D}
+const dbg=new URLSearchParams(location.search).get('p');let cur=0;
+function coverDraw(c,im,w,h){const r=Math.max(w/im.width,h/im.height),dw=im.width*r,dh=im.height*r;c.drawImage(im,(w-dw)/2,(h-dh)/2,dw,dh)}
+const buf=document.createElement('canvas'),bx=buf.getContext('2d'),base=document.createElement('canvas'),bs=base.getContext('2d');let baked=false;
+function bake(){base.width=buf.width=W*D;base.height=buf.height=H*D;bs.setTransform(D,0,0,D,0,0);bs.clearRect(0,0,W,H);if(ice.complete&&ice.naturalWidth){bs.filter='blur(5px) saturate(1.2)';coverDraw(bs,ice,W,H);bs.filter='none';baked=true}
+ const g=bs.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(120,205,255,.55)');g.addColorStop(1,'rgba(8,40,80,.82)');bs.fillStyle=g;bs.fillRect(0,0,W,H);
+ bs.fillStyle='rgba(255,255,255,.05)';for(let i=0;i<40;i++){const x=(i*97%100)/100*W,y=(i*53%100)/100*H;bs.beginPath();bs.arc(x,y,8+(i%7)*6,0,6.28);bs.fill()}}
+function ch(id,o,y=0){const e=$(id);e.style.opacity=o;e.style.transform='translateY('+y+'px)'}
+$('f').addEventListener('submit',e=>{e.preventDefault();$('ok').style.display='block'});
+function frame(now){
+ const t=now/1000,tr=$('track'),m=tr.offsetHeight-innerHeight;const tg=dbg!==null?parseFloat(dbg):(m>0?clamp(scrollY/m):0);cur+=(tg-cur)*(dbg!==null?1:.12);const p=cur;
+ // ice layer with melting drips
+ const melt=clamp(p/.2);
+ if(melt<1){
+ if(buf.width!==W*D||buf.height!==H*D||(ice.complete&&!baked)){bake()}
+ bx.setTransform(1,0,0,1,0,0);bx.globalCompositeOperation='source-over';bx.clearRect(0,0,buf.width,buf.height);bx.drawImage(base,0,0);bx.setTransform(D,0,0,D,0,0);
+ // erase drips
+ bx.globalCompositeOperation='destination-out';
+ for(const d of drips){const len=clamp((melt*1.5-d.d)*d.v)*(H*1.25);if(len<=0)continue;const w=d.w*W,x=d.x*W;bx.beginPath();bx.moveTo(x-w,0);bx.lineTo(x-w,len);bx.arc(x,len,w,Math.PI,0,true);bx.lineTo(x+w,0);bx.closePath();bx.fill()}
+ // widen drips into full melt
+ if(melt>.7){bx.globalAlpha=sm((melt-.7)/.3);bx.fillRect(0,0,W,H);bx.globalAlpha=1}
+ bx.globalCompositeOperation='source-over';
+ }
+ ctx.setTransform(D,0,0,D,0,0);ctx.clearRect(0,0,W,H);
+ if(melt<1)ctx.drawImage(buf,0,0,W,H);
+ // falling ice flakes in hero
+ const fa=1-sm((p-.1)/.1);if(fa>0){ctx.fillStyle='rgba(255,255,255,'+(.8*fa)+')';for(const f of flakes){const y=((f.y+t*f.s)%1)*H,x=(f.x+Math.sin(t*.6+f.ph)*.02)*W;ctx.beginPath();ctx.arc(x,y,f.r,0,6.28);ctx.fill()}}
+ // steam after melt
+ const sa=sm((p-.16)/.08)*(1-sm((p-.40)/.06));if(sa>0){for(const s of steam){const y=H-((s.y+t*s.s)%1)*(H*1.2),x=(s.x+Math.sin(t*.4+s.ph)*.03)*W;const gr=ctx.createRadialGradient(x,y,0,x,y,s.r);gr.addColorStop(0,'rgba(255,255,255,'+(.10*sa)+')');gr.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=gr;ctx.fillRect(x-s.r,y-s.r,s.r*2,s.r*2)}}
+ // backgrounds
+ $('b0').style.opacity=1-sm((p-.405)/.03);$('b0').style.transform='scale('+(1.04+p*.12)+')';
+ $('b1').style.opacity=sm((p-.625)/.03)*(1-sm((p-.755)/.03));$('b2').style.opacity=sm((p-.905)/.03);
+ // layers
+ ch('L0',(1-sm((p-.1)/.05)),-p*200);
+ ch('L1',sm((p-.2)/.03)*(1-sm((p-.38)/.03)));
+ const o2=sm((p-.4)/.03)*(1-sm((p-.6)/.03));ch('L2',o2);const mn=$('menu');mn.style.opacity=o2;const sh=mn.scrollWidth-W+W*.08;mn.style.transform='translateX('+(-sh*clamp((p-.43)/.14))+'px)';
+ ch('L3',sm((p-.63)/.03)*(1-sm((p-.75)/.03)));
+ const o4=sm((p-.77)/.03)*(1-sm((p-.89)/.03));ch('L4',o4);[...document.querySelectorAll('#stk svg')].forEach((s,i)=>{const k=sm((p-.78-i*.02)/.04);s.style.transform='scale('+(.4+.6*k)+') rotate('+((i-1)*7+(1-k)*(i%2?40:-40))+'deg)'});
+ const o5=sm((p-.91)/.03);ch('L5',o5);$('L5').style.pointerEvents=o5>.6?'auto':'none';
+ $('hint').style.opacity=1-sm(p/.03);$('bar').style.width=(p*100)+'%';
+ requestAnimationFrame(frame)}
+addEventListener('resize',size);size();requestAnimationFrame(frame);
+</script></body></html>

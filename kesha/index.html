@@ -1,0 +1,136 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kesha LeNoir Fairman | Circle of Wholeness (design concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#e7c872;--gold2:#c9972b;--ink:#070605;--cream:#f6ecd2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);overflow-x:hidden}
+body{background:var(--ink);color:var(--cream);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#track{height:1000vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.75) 100%);pointer-events:none}
+.nav{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;padding:22px 5vw;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:rgba(246,236,210,.7);z-index:5}
+.nav b{font-weight:600;color:var(--gold)}
+.layer{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 7vw;opacity:0;pointer-events:none;will-change:opacity,transform}
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;line-height:.98;letter-spacing:-.01em}
+h1{font-size:clamp(46px,9.5vw,150px)}
+h1 i,h2 i{font-style:italic;background:linear-gradient(100deg,#fff1c0,#e7c872 35%,#b98420 70%,#f6dc8e);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(34px,6vw,88px)}
+.kick{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
+.sub{max-width:560px;margin-top:26px;font-size:clamp(14px,1.5vw,17px);line-height:1.7;color:rgba(246,236,210,.72);font-weight:300}
+.quote{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(26px,4.4vw,64px);line-height:1.18;max-width:1000px;font-style:italic}
+.quote span{opacity:.12;transition:opacity .25s}
+.quote span.on{opacity:1}
+.verb{position:absolute;left:0;right:0;bottom:9vh;text-align:center;padding:0 8vw}
+.verb h3{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,4vw,54px);font-weight:400;font-style:italic;color:var(--gold)}
+.verb p{margin:10px auto 0;max-width:520px;font-size:clamp(13px,1.4vw,16px);line-height:1.65;color:rgba(246,236,210,.72);font-weight:300}
+.three{font-family:'Cormorant Garamond',serif;font-size:clamp(44px,9vw,140px);line-height:1;font-weight:400}
+.three div{opacity:0;transform:translateY(30px) scale(.96);transition:all .6s cubic-bezier(.2,.8,.2,1)}
+.three div.on{opacity:1;transform:none}
+.three div:nth-child(2){font-style:italic;color:var(--gold)}
+.cards{position:absolute;left:0;top:62%;display:flex;gap:2.2vw;transform:translateY(-50%);will-change:transform;padding-left:8vw}
+.card{flex:0 0 min(72vw,380px);height:min(44vh,400px);border:1px solid rgba(231,200,114,.35);border-radius:4px;position:relative;overflow:hidden;background:linear-gradient(160deg,#17120a,#090806);padding:26px;display:flex;flex-direction:column;justify-content:flex-end}
+.card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 20%,rgba(231,200,114,.22),transparent 55%)}
+.card .n{position:absolute;top:22px;left:26px;font-size:11px;letter-spacing:.3em;color:var(--gold)}
+.card .ring{position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:1px solid rgba(231,200,114,.45);box-shadow:0 0 0 22px rgba(231,200,114,.06),0 0 0 44px rgba(231,200,114,.04)}
+.card h4{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:400;position:relative}
+.card p{font-size:13.5px;line-height:1.6;color:rgba(246,236,210,.7);margin-top:8px;position:relative;font-weight:300}
+.cta .btn{pointer-events:auto;display:inline-block;margin-top:34px;padding:17px 38px;border:1px solid var(--gold);color:var(--ink);background:linear-gradient(100deg,#f6dc8e,#e7c872 40%,#c9972b);font-size:12px;letter-spacing:.26em;text-transform:uppercase;text-decoration:none;font-weight:600;border-radius:2px;transition:transform .3s,box-shadow .3s}
+.cta .btn:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(231,200,114,.35)}
+.note{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:10.5px;letter-spacing:.14em;color:rgba(246,236,210,.4);padding:0 5vw}
+.dots{position:absolute;right:2.4vw;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;z-index:5}
+.dots i{width:7px;height:7px;border-radius:50%;border:1px solid rgba(231,200,114,.6);display:block;transition:all .3s}
+.dots i.on{background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.hint{position:absolute;bottom:7vh;left:50%;transform:translateX(-50%);font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:rgba(246,236,210,.55);text-align:center}
+.hint:after{content:"";display:block;width:1px;height:34px;margin:10px auto 0;background:linear-gradient(var(--gold),transparent);animation:dr 1.8s infinite}
+@keyframes dr{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:700px){.kick{letter-spacing:.18em;font-size:10px}.dots{display:none}.nav span:last-child{display:none}}
+</style></head><body>
+<div id="track"><div class="stage">
+<canvas id="c"></canvas><div class="vig"></div>
+<div class="nav"><b>Kesha LeNoir Fairman</b><span>Circle of Wholeness</span></div>
+<div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<div class="layer" id="L0"><div class="kick">Writer &middot; Director &middot; Producer &middot; Speaker</div><h1>A big life.<br><i>Lived out loud.</i></h1><div class="hint">Scroll</div></div>
+
+<div class="layer" id="L1" style="justify-content:flex-start;padding-top:19vh"><div class="kick" id="vk">Chapter one</div></div>
+<div class="verb" id="V" style="opacity:0"><h3 id="vh">Write</h3><p id="vp"></p></div>
+
+<div class="layer" id="L2"><div class="quote" id="Q"></div></div>
+
+<div class="layer" id="L3"><div class="three" id="T"><div>Break barriers.</div><div>Build empires.</div><div>Birth life.</div></div></div>
+
+<div class="layer" id="L4" style="justify-content:flex-start;padding-top:11vh"><div class="kick">The work</div><h2>Every story,<br><i>a circle completed.</i></h2></div>
+<div class="cards" id="cards" style="opacity:0">
+<div class="card"><span class="n">01</span><span class="ring"></span><h4>Writing</h4><p>Words with a pulse. Stories that stay with you long after the last page.</p></div>
+<div class="card"><span class="n">02</span><span class="ring"></span><h4>Directing</h4><p>Vision with intent: every frame chosen, every detail held to the standard.</p></div>
+<div class="card"><span class="n">03</span><span class="ring"></span><h4>Producing</h4><p>Ideas turned into finished work, from first spark to opening night.</p></div>
+<div class="card"><span class="n">04</span><span class="ring"></span><h4>Speaking</h4><p>Motivation with a spine. A stage presence that tells women they are built to build.</p></div>
+<div class="card"><span class="n">05</span><span class="ring"></span><h4>Creating</h4><p>Posters, projects and possibilities: a creative life with no unturned stone.</p></div>
+</div>
+
+<div class="layer cta" id="L5" style="justify-content:flex-end;padding-bottom:14vh"><div class="kick">Circle of Wholeness</div><h2>Let&rsquo;s make<br><i>something whole.</i></h2><p class="sub">Bookings, collaborations, speaking and new projects. Tell her what you have in mind.</p><a class="btn" href="#">Start a conversation</a></div>
+<div class="note">Design concept by Creative Guru Studio for Kesha LeNoir Fairman. Not an official website.</div>
+</div></div>
+<script>
+const $=id=>document.getElementById(id),cv=$('c'),ctx=cv.getContext('2d');
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=x=>{x=clamp(x);return x*x*(3-2*x)},lerp=(a,b,t)=>a+(b-a)*t;
+let W,H,D,R0,P=[],N=1500,seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+function size(){D=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*D;cv.height=H*D;ctx.setTransform(D,0,0,D,0,0);R0=Math.min(W,H)*(W<H?.3:.3)}
+function init(){P=[];for(let i=0;i<N;i++){const a=rnd()*Math.PI*2,g=(rnd()+rnd()+rnd()-1.5)/1.5;P.push({th:i/N*Math.PI*2,g,sa:a,sr:.3+rnd()*.9,sz:.5+rnd()*1.6,ph:rnd()*6.28,sp:.3+rnd()})}}
+const verbs=[["Write","Words with a pulse. Stories that stay long after the last page."],["Direct","Vision with intent. Every frame chosen, every detail held to the standard."],["Produce","From first spark to opening night. Ideas turned into finished work."],["Speak","Motivation with a spine. A stage that tells women they are built to build."]];
+const qt="I have a big life… and I intend to live every bit of it. I refuse to leave this earth with one stone unturned.";
+$('Q').innerHTML=qt.split(' ').map(w=>'<span>'+w+'</span>').join(' ');const qs=[...document.querySelectorAll('#Q span')],th=[...document.querySelectorAll('#T div')],dots=[...document.querySelectorAll('#dots i')];
+const win=(p,a,b,f=.025)=>sm((p-a)/f)*(1-sm((p-b)/f));
+let P0=0,sm_p=0,bursts=[],lastTh=-1,T0=performance.now();
+const dbg=new URLSearchParams(location.search).get('p');
+function prog(){const t=$('track'),m=t.offsetHeight-innerHeight;return m>0?clamp(scrollY/m):0}
+function draw(now){
+ const tm=(now-T0)/1000;let target=dbg!==null?parseFloat(dbg):prog();sm_p+=(target-sm_p)*(dbg!==null?1:.12);const p=sm_p;
+ ctx.fillStyle='#070605';ctx.fillRect(0,0,W,H);
+ const cy0=p<.13?.5:p<.4?lerp(.5,.36,sm((p-.13)/.03)):p<.86?.5:lerp(.5,.27,sm((p-.86)/.08));const cx=W/2,cy=H*cy0;
+ // zoom + ring state
+ const conv=sm(p/.13);let sc=1,intensity=1;
+ if(p>.4&&p<=.58)sc=lerp(1,2.6,sm((p-.4)/.12));
+ if(p>.58&&p<=.72)sc=2.6;
+ if(p>.72)sc=lerp(2.6,.55,sm((p-.72)/.1));
+ if(p>.86)sc=lerp(.55,.5,sm((p-.86)/.1));
+ const R=R0*sc*(p>=.13&&p<.4?.9:1);const dim=p>.72&&p<.86?.18:p>.4&&p<.86?(.35+.15*Math.sin(tm)):1;
+ const rot=tm*.08+p*3.2;
+ const act=p>=.13&&p<.4?clamp(Math.floor((p-.13)/.0675),0,3):-1;
+ // glow core
+ const g=ctx.createRadialGradient(cx,cy,R*.2,cx,cy,R*1.8);g.addColorStop(0,'rgba(231,200,114,'+(.09*conv*dim)+')');g.addColorStop(.6,'rgba(201,151,43,'+(.05*conv*dim)+')');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ ctx.globalCompositeOperation='lighter';
+ for(const q of P){
+  const a=q.th+rot*.35+Math.sin(tm*q.sp+q.ph)*.012;
+  const rr=R*(1+q.g*.035)+Math.sin(tm*q.sp*2+q.ph)*1.6;
+  const hx=cx+Math.cos(a)*rr,hy=cy+Math.sin(a)*rr*(W<H?1:1);
+  const sw=tm*.25*q.sp,sx=cx+Math.cos(q.sa+sw)*Math.max(W,H)*q.sr*(1-conv*.0),sy=cy+Math.sin(q.sa+sw)*Math.max(W,H)*q.sr*.75;
+  const e=clamp(conv*1.25-q.ph/6.28*.25);
+  const x=lerp(sx,hx,sm(e)),y=lerp(sy,hy,sm(e));
+  let al=(.25+.5*sm(e))*dim,s=q.sz*(.7+.5*conv);
+  if(act>=0){const sa=((a%6.2832)+6.2832)%6.2832,qd=Math.floor(sa/(Math.PI/2)),want=[0,1,2,3][act];if(qd===want){al*=2.4;s*=1.5}else al*=.55}
+  if(p>.86){al*=1+.6*sm((p-.86)/.1)}
+  ctx.fillStyle='rgba('+(q.ph>3?255:231)+','+(q.ph>3?222:200)+','+(q.ph>3?150:114)+','+clamp(al)+')';ctx.beginPath();ctx.arc(x,y,s,0,6.283);ctx.fill();
+ }
+ // hairline ring
+ ctx.lineWidth=1;ctx.strokeStyle='rgba(231,200,114,'+(.5*conv*dim)+')';ctx.beginPath();ctx.arc(cx,cy,R,0,6.283);ctx.stroke();
+ if(p>.13&&p<.4){ctx.lineWidth=2.5;ctx.strokeStyle='rgba(255,230,160,.9)';ctx.beginPath();const a0=act*Math.PI/2;ctx.arc(cx,cy,R,a0,a0+Math.PI/2);ctx.stroke()}
+ // bursts
+ for(const b of bursts){const k=(tm-b.t)/1.6;if(k<1){ctx.lineWidth=2*(1-k);ctx.strokeStyle='rgba(255,226,150,'+(.8*(1-k))+')';ctx.beginPath();ctx.arc(cx,cy,R0*.4+k*Math.max(W,H)*.55,0,6.283);ctx.stroke()}}bursts=bursts.filter(b=>tm-b.t<1.6);
+ ctx.globalCompositeOperation='source-over';
+ // layers
+ const L=(id,o,y=0)=>{const e=$(id);e.style.opacity=o;e.style.transform='translateY('+y+'px)'};
+ L('L0',win(p,-.1,.1,.03),-p*400);
+ const v=win(p,.14,.395,.02);L('L1',v);$('V').style.opacity=v;
+ if(act>=0){const k=act;$('vh').textContent=verbs[k][0];$('vp').textContent=verbs[k][1];$('vk').textContent='0'+(k+1)+' / 04'}
+ L('L2',win(p,.42,.56,.03));const qn=Math.round(clamp((p-.43)/.1)*qs.length);qs.forEach((s,i)=>s.classList.toggle('on',i<qn));
+ L('L3',win(p,.58,.71,.03));const tn=p<.59?0:p<.63?1:p<.67?2:3;th.forEach((d,i)=>d.classList.toggle('on',i<tn));if(tn!==lastTh){if(tn>lastTh&&tn>0)bursts.push({t:tm});lastTh=tn}
+ const c=win(p,.725,.86,.02);L('L4',c);const cd=$('cards');cd.style.opacity=c;const cw=cd.scrollWidth,sh=cw-W+W*.1;cd.style.transform='translateY(-50%) translateX('+(-sh*clamp((p-.745)/.1))+'px)';
+ L('L5',sm((p-.885)/.05));
+ const ci=p<.13?0:p<.4?1:p<.57?2:p<.72?3:p<.87?4:5;dots.forEach((d,i)=>d.classList.toggle('on',i===ci));
+ requestAnimationFrame(draw)}
+addEventListener('resize',size);size();init();requestAnimationFrame(draw);
+</script></body></html>

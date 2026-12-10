@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Hue Crew Project | Design concept by Creative Guru Studio</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--pur:#e8478b;--pur2:#1fa7a0;--blue:#1fa7a0;--sun:#ffc83d;--ink:#23204a;--cream:#fbf5ea}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--ink);color:#fff;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#track{height:900vh;position:relative}
+#stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.bg{position:absolute;inset:-4%;background-size:cover;background-position:center;opacity:0;will-change:transform,opacity}
+#shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(35,32,74,.42),rgba(35,32,74,.5) 55%,rgba(35,32,74,.78))}
+.L{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 7vw;opacity:0;pointer-events:none;will-change:opacity,transform}
+.eyebrow{font-size:clamp(11px,1.5vw,14px);letter-spacing:.28em;text-transform:uppercase;color:var(--sun);font-weight:600;margin-bottom:2.2vh}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.04;letter-spacing:-.01em}
+h1{font-size:clamp(40px,min(8.6vw,13vh),128px)}
+h2{font-size:clamp(34px,min(6.4vw,10vh),92px)}
+h1 em,h2 em{font-style:italic;color:var(--sun);font-weight:500}
+.lead{max-width:640px;margin-top:3vh;font-size:clamp(15px,min(1.7vw,2.6vh),21px);line-height:1.55;color:#fff4e6}
+.btns{display:flex;gap:12px;margin-top:4vh;pointer-events:auto;flex-wrap:wrap;justify-content:center}
+.btn{padding:14px 26px;border-radius:99px;font-weight:600;font-size:15px;text-decoration:none;color:#fff;border:2px solid rgba(255,255,255,.7)}
+.btn.f{background:var(--sun);color:#23204a;border-color:var(--sun)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,24px);width:min(1100px,100%);margin-top:4vh}
+.card{background:rgba(255,255,255,.1);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);border-radius:18px;overflow:hidden;text-align:left;opacity:0;transform:translateY(24px)}
+.card .ph{height:clamp(110px,24vh,230px);background-size:cover;background-position:center}
+.card h3{font-family:Fraunces,serif;font-size:clamp(18px,2.2vw,26px);padding:14px 16px 4px}
+.card p{font-size:clamp(12px,1.3vw,15px);#fff4e6;padding:0 16px 16px;line-height:1.45}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2.4vw,28px);width:min(980px,100%);margin-top:4vh}
+.prog{background:rgba(255,255,255,.96);color:var(--ink);border-radius:20px;padding:clamp(16px,3vh,30px);text-align:left;opacity:0;transform:translateY(24px)}
+.prog b{display:inline-block;background:var(--pur);color:#fff;border-radius:99px;padding:3px 12px;font-size:12px;letter-spacing:.08em;margin-bottom:10px}
+.prog h3{font-family:Fraunces,serif;font-size:clamp(20px,2.6vw,30px);color:var(--pur)}
+.prog p{margin-top:8px;font-size:clamp(13px,1.4vw,16px);color:#44405a;line-height:1.5}
+.feed{display:grid;gap:12px;width:min(760px,100%);margin-top:4vh}
+.post{display:flex;gap:16px;align-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:14px 18px;text-align:left;opacity:0;transform:translateY(24px)}
+.post i{flex:none;font-style:normal;font-family:Fraunces,serif;font-size:clamp(26px,4vw,40px);color:var(--sun);width:2.2ch}
+.post span{font-size:clamp(13px,1.5vw,17px);line-height:1.4}
+#nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px 4vw;font-size:13px}
+#nav .lg{font-family:Fraunces,serif;font-weight:700;font-size:22px;letter-spacing:.06em}
+#nav .tg{letter-spacing:.2em;text-transform:uppercase;font-size:11px;opacity:.8}
+#dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:5;display:grid;gap:10px}
+#dots b{width:8px;height:8px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7)}
+#dots b.on{background:var(--sun);border-color:var(--sun)}
+#bar{position:fixed;top:0;left:0;height:3px;background:var(--sun);z-index:6;width:0}
+#foot{position:fixed;bottom:10px;left:0;right:0;text-align:center;font-size:11px;color:rgba(255,255,255,.65);z-index:5;padding:0 14px}
+#scroll{position:absolute;bottom:7vh;font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.8}
+@media(max-width:760px){.cards,.two{grid-template-columns:1fr}.card{display:flex;align-items:stretch}.card .ph{width:36%;height:auto;min-height:92px;flex:none}.card h3{padding:10px 12px 2px;font-size:17px}.card p{padding:0 12px 10px;font-size:12px}.cards{gap:9px}.prog{padding:14px}.prog p{font-size:12.5px}.lead{margin-top:2vh}#dots{right:8px}#nav .tg{display:none}.post{padding:10px 12px}.post i{font-size:24px}}
+</style></head><body>
+<div id="bar"></div>
+<div id="nav"><div class="lg">The Hue Crew Project</div><div class="tg">Every Hue, Every Crew</div></div>
+<div id="dots"></div>
+<div id="track"><div id="stage">
+ <div class="bg" id="B0" style="background-image:url(img/1.jpg)"></div>
+ <div class="bg" id="B1" style="background-image:url(img/7.jpg)"></div>
+ <div class="bg" id="B2" style="background-image:url(img/3.jpg)"></div>
+ <div class="bg" id="B3" style="background-image:url(img/5.jpg)"></div>
+ <div class="bg" id="B4" style="background-image:url(img/2.jpg)"></div>
+ <div class="bg" id="B5" style="background-image:url(img/8.jpg)"></div>
+ <div id="shade"></div>
+
+ <div class="L" id="L0">
+  <div class="eyebrow">Bakersfield, California &middot; 501(c)(3) nonprofit</div>
+  <h1>Every <em>Hue.</em> Every Crew.</h1>
+  <p class="lead">Supporting children in the foster and adoption system, and underserved youth, so every child knows they belong.</p>
+  <div id="scroll">Scroll</div>
+ </div>
+
+ <div class="L" id="L1">
+  <div class="eyebrow">Who we serve</div>
+  <h2>Every child <em>deserves</em> a crew.</h2>
+  <p class="lead">We bring kids, caregivers and neighbours together through free events, resources and hands-on community care.</p>
+ </div>
+
+ <div class="L" id="L2">
+  <div class="eyebrow">What we do</div>
+  <h2>Hands-on, <em>community</em> care</h2>
+  <div class="cards">
+   <div class="card" id="C0"><div class="ph" style="background-image:url(img/4.jpg)"></div><h3>Barber outreach</h3><p>Fresh cuts and confidence for kids and caregivers.</p></div>
+   <div class="card" id="C1"><div class="ph" style="background-image:url(img/6.jpg)"></div><h3>Learning &amp; books</h3><p>Reading, creativity and school-ready support.</p></div>
+   <div class="card" id="C2"><div class="ph" style="background-image:url(img/5.jpg)"></div><h3>Community events</h3><p>Free days where every child is celebrated.</p></div>
+  </div>
+ </div>
+
+ <div class="L" id="L3">
+  <div class="eyebrow">Coming up</div>
+  <h2>Beyond the <em>Books</em></h2>
+  <div class="two">
+   <div class="prog" id="P0"><b>SAT 12 DEC</b><h3>11am to 2pm &middot; Free</h3><p>A Hue Crew experience at The Kids Book Joint, 2210 Chester Ave, Bakersfield.</p></div>
+   <div class="prog" id="P1"><b>IN PARTNERSHIP</b><h3>The Kids Book Joint</h3><p>Local partners, volunteers and businesses make each event possible. This block becomes a sponsor and partner wall.</p></div>
+  </div>
+ </div>
+
+ <div class="L" id="L4">
+  <div class="eyebrow">Our community</div>
+  <h2>Thank you for <em>showing up</em></h2>
+  <div class="feed">
+   <div class="post" id="F0"><i>01</i><span>Donation drive with Premier Piercing: because every Hue deserves a crew.</span></div>
+   <div class="post" id="F1"><i>02</i><span>Volunteers and community champions who made Beyond the Books possible.</span></div>
+   <div class="post" id="F2"><i>03</i><span>Barber outreach: help us bring complimentary haircuts to more kids.</span></div>
+  </div>
+ </div>
+
+ <div class="L" id="L5">
+  <div class="eyebrow">Join the crew</div>
+  <h2>Be part of <em>their</em> story</h2>
+  <p class="lead">Volunteer, donate or partner with us and help every child feel seen.</p>
+  <div class="btns"><a class="btn f" href="#">Volunteer</a><a class="btn" href="#">Donate</a></div>
+ </div>
+</div></div>
+<div id="foot">Design concept by Creative Guru Studio for The Hue Crew Project. Not an official website. Photos: Pexels.</div>
+<script>
+const $=id=>document.getElementById(id);
+const q=new URLSearchParams(location.search).get('p');
+const dbg=q!==null?parseFloat(q):null;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const win=(p,a,b,f=.03)=>clamp((p-a)/f)*clamp((b-p)/f);
+const ch=[[0,.14],[.16,.30],[.32,.50],[.52,.68],[.70,.86],[.88,1.01]];
+const N=6;
+const dots=$('dots');for(let i=0;i<N;i++)dots.appendChild(document.createElement('b'));
+const bgs=[...Array(N).keys()].map(i=>$('B'+i)),ls=[...Array(N).keys()].map(i=>$('L'+i));
+let cur=0,tgt=0;
+function target(){if(window.__p!==undefined)return window.__p;if(dbg!==null&&!isNaN(dbg))return dbg;const h=$('track').offsetHeight-innerHeight;return h>0?clamp(scrollY/h):0}
+function reveal(el,p,a){const v=clamp((p-a)/.03);el.style.opacity=v;el.style.transform=`translateY(${(1-v)*24}px)`}
+function draw(p){
+ let act=0;
+ for(let i=0;i<N;i++){
+  const [a,b]=ch[i];const o=i===0?(p<b?clamp((b-p)/.03):0):win(p,a,b);
+  ls[i].style.opacity=o;ls[i].style.transform=`translateY(${(1-o)*18}px)`;
+  const bo=i===0?(p<b?1:clamp(1-(p-b)/.03)):o;
+  const t=clamp((p-a)/(b-a));
+  bgs[i].style.opacity=bo;bgs[i].style.transform=`scale(${1.04+t*.06}) translateY(${(t-.5)*-2}%)`;
+  if(p>=a&&p<b)act=i;
+ }
+ reveal($('C0'),p,.34);reveal($('C1'),p,.38);reveal($('C2'),p,.42);
+ reveal($('P0'),p,.54);reveal($('P1'),p,.58);
+ reveal($('F0'),p,.72);reveal($('F1'),p,.76);reveal($('F2'),p,.80);
+ [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===act));
+ $('bar').style.width=(p*100)+'%';
+ $('scroll').style.opacity=clamp(1-p/.04);
+}
+function loop(){tgt=target();cur+=(tgt-cur)*(dbg!==null||window.__p!==undefined?1:.12);draw(cur);requestAnimationFrame(loop)}
+loop();
+</script></body></html>

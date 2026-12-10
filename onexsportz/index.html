@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1X Sportz | Design concept by Creative Guru Studio</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--pur:#0b1220;--pur2:#1b2a4a;--blue:#1f5fa8;--sun:#c6ff2e;--ink:#070b14;--cream:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--ink);color:#fff;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#track{height:900vh;position:relative}
+#stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.bg{position:absolute;inset:-4%;background-size:cover;background-position:center;opacity:0;will-change:transform,opacity}
+#shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,11,20,.45),rgba(7,11,20,.55) 55%,rgba(7,11,20,.85))}
+.L{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 7vw;opacity:0;pointer-events:none;will-change:opacity,transform}
+.eyebrow{font-size:clamp(11px,1.5vw,14px);letter-spacing:.28em;text-transform:uppercase;color:var(--sun);font-weight:600;margin-bottom:2.2vh}
+h1,h2{text-transform:uppercase;font-family:"Archivo Black",Impact,sans-serif;font-weight:700;line-height:1.04;letter-spacing:-.01em}
+h1{font-size:clamp(40px,min(8.6vw,13vh),128px)}
+h2{font-size:clamp(34px,min(6.4vw,10vh),92px)}
+h1 em,h2 em{font-style:normal;color:var(--sun)}
+.lead{max-width:640px;margin-top:3vh;font-size:clamp(15px,min(1.7vw,2.6vh),21px);line-height:1.55;color:#ece6fb}
+.btns{display:flex;gap:12px;margin-top:4vh;pointer-events:auto;flex-wrap:wrap;justify-content:center}
+.btn{padding:14px 26px;border-radius:99px;font-weight:600;font-size:15px;text-decoration:none;color:#fff;border:2px solid rgba(255,255,255,.7)}
+.btn.f{background:var(--sun);color:#070b14;border-color:var(--sun)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,24px);width:min(1100px,100%);margin-top:4vh}
+.card{background:rgba(255,255,255,.1);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);border-radius:18px;overflow:hidden;text-align:left;opacity:0;transform:translateY(24px)}
+.card .ph{height:clamp(110px,24vh,230px);background-size:cover;background-position:center}
+.card h3{font-family:"Archivo Black",Impact,sans-serif;font-size:clamp(18px,2.2vw,26px);padding:14px 16px 4px}
+.card p{font-size:clamp(12px,1.3vw,15px);color:#e4dcf7;padding:0 16px 16px;line-height:1.45}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2.4vw,28px);width:min(980px,100%);margin-top:4vh}
+.prog{background:rgba(255,255,255,.96);color:var(--ink);border-radius:20px;padding:clamp(16px,3vh,30px);text-align:left;opacity:0;transform:translateY(24px)}
+.prog b{display:inline-block;background:var(--pur);color:#fff;border-radius:99px;padding:3px 12px;font-size:12px;letter-spacing:.08em;margin-bottom:10px}
+.prog h3{font-family:"Archivo Black",Impact,sans-serif;font-size:clamp(20px,2.6vw,30px);color:var(--pur)}
+.prog p{margin-top:8px;font-size:clamp(13px,1.4vw,16px);color:#44405a;line-height:1.5}
+.feed{display:grid;gap:12px;width:min(760px,100%);margin-top:4vh}
+.post{display:flex;gap:16px;align-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:14px 18px;text-align:left;opacity:0;transform:translateY(24px)}
+.post i{flex:none;font-style:normal;font-family:"Archivo Black",Impact,sans-serif;font-size:clamp(26px,4vw,40px);color:var(--sun);width:2.2ch}
+.post span{font-size:clamp(13px,1.5vw,17px);line-height:1.4}
+#nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px 4vw;font-size:13px}
+#nav .lg{font-family:"Archivo Black",Impact,sans-serif;font-weight:700;font-size:22px;letter-spacing:.06em}
+#nav .tg{letter-spacing:.2em;text-transform:uppercase;font-size:11px;opacity:.8}
+#dots{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:5;display:grid;gap:10px}
+#dots b{width:8px;height:8px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7)}
+#dots b.on{background:var(--sun);border-color:var(--sun)}
+#bar{position:fixed;top:0;left:0;height:3px;background:var(--sun);z-index:6;width:0}
+#foot{position:fixed;bottom:10px;left:0;right:0;text-align:center;font-size:11px;color:rgba(255,255,255,.65);z-index:5;padding:0 14px}
+#scroll{position:absolute;bottom:7vh;font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.8}
+@media(max-width:760px){.cards,.two{grid-template-columns:1fr}.card{display:flex;align-items:stretch}.card .ph{width:36%;height:auto;min-height:92px;flex:none}.card h3{padding:10px 12px 2px;font-size:17px}.card p{padding:0 12px 10px;font-size:12px}.cards{gap:9px}.prog{padding:14px}.prog p{font-size:12.5px}.lead{margin-top:2vh}#dots{right:8px}#nav .tg{display:none}.post{padding:10px 12px}.post i{font-size:24px}}
+</style></head><body>
+<div id="bar"></div>
+<div id="nav"><div class="lg">1X SPORTZ</div><div class="tg">Vision to Reality</div></div>
+<div id="dots"></div>
+<div id="track"><div id="stage">
+ <div class="bg" id="B0" style="background-image:url(img/1.jpg)"></div>
+ <div class="bg" id="B1" style="background-image:url(img/2.jpg)"></div>
+ <div class="bg" id="B2" style="background-image:url(img/3.jpg)"></div>
+ <div class="bg" id="B3" style="background-image:url(img/6.jpg)"></div>
+ <div class="bg" id="B4" style="background-image:url(img/4.jpg)"></div>
+ <div class="bg" id="B5" style="background-image:url(img/8.jpg)"></div>
+ <div id="shade"></div>
+
+ <div class="L" id="L0">
+  <div class="eyebrow">Sports marketing &middot; Broadcast &middot; Management</div>
+  <h1>Vision to <em>Reality.</em></h1>
+  <p class="lead">1X Sportz connects brands, broadcasters and athletes, and turns big sporting moments into lasting results.</p>
+  <div id="scroll">Scroll</div>
+ </div>
+
+ <div class="L" id="L1">
+  <div class="eyebrow">Who we are</div>
+  <h2>One team. <em>Every</em> side of the game.</h2>
+  <p class="lead">From the pitch to the screen to the sponsor's logo, we plan, produce and manage it all under one roof.</p>
+ </div>
+
+ <div class="L" id="L2">
+  <div class="eyebrow">What we do</div>
+  <h2>Built for the <em>big</em> stage</h2>
+  <div class="cards">
+   <div class="card" id="C0"><div class="ph" style="background-image:url(img/7.jpg)"></div><h3>Sports marketing</h3><p>Campaigns that put your brand where fans are.</p></div>
+   <div class="card" id="C1"><div class="ph" style="background-image:url(img/6.jpg)"></div><h3>Live broadcast</h3><p>Match-day production, from camera to screen.</p></div>
+   <div class="card" id="C2"><div class="ph" style="background-image:url(img/3.jpg)"></div><h3>Sponsorships</h3><p>Partnerships that fans notice and remember.</p></div>
+  </div>
+ </div>
+
+ <div class="L" id="L3">
+  <div class="eyebrow">And more</div>
+  <h2>Rights, talent &amp; <em>travel</em></h2>
+  <div class="two">
+   <div class="prog" id="P0"><b>MEDIA RIGHTS</b><h3>Sell and distribute the action</h3><p>We help rights holders and broadcasters reach bigger audiences.</p></div>
+   <div class="prog" id="P1"><b>SPORTS TOURISM</b><h3>Travel built around the game</h3><p>Match experiences and sports tourism for fans and partners.</p></div>
+  </div>
+ </div>
+
+ <div class="L" id="L4">
+  <div class="eyebrow">Management</div>
+  <h2>Behind every <em>champion</em></h2>
+  <div class="feed">
+   <div class="post" id="F0"><i>01</i><span>Sports management: career planning and representation for athletes and teams.</span></div>
+   <div class="post" id="F1"><i>02</i><span>Partnerships: matching the right brand with the right property.</span></div>
+   <div class="post" id="F2"><i>03</i><span>A place for partners and results to be shown, once 1X Sportz shares them.</span></div>
+  </div>
+ </div>
+
+ <div class="L" id="L5">
+  <div class="eyebrow">Let's play</div>
+  <h2>Start your <em>next</em> campaign</h2>
+  <p class="lead">Tell us about your brand, event or team and we'll turn the vision into reality.</p>
+  <div class="btns"><a class="btn f" href="#">Enquire now</a><a class="btn" href="#">Our services</a></div>
+ </div>
+</div></div>
+<div id="foot">Design concept by Creative Guru Studio for 1X Sportz. Not an official website. Photos: Pexels.</div>
+<script>
+const $=id=>document.getElementById(id);
+const q=new URLSearchParams(location.search).get('p');
+const dbg=q!==null?parseFloat(q):null;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const win=(p,a,b,f=.03)=>clamp((p-a)/f)*clamp((b-p)/f);
+const ch=[[0,.14],[.16,.30],[.32,.50],[.52,.68],[.70,.86],[.88,1.01]];
+const N=6;
+const dots=$('dots');for(let i=0;i<N;i++)dots.appendChild(document.createElement('b'));
+const bgs=[...Array(N).keys()].map(i=>$('B'+i)),ls=[...Array(N).keys()].map(i=>$('L'+i));
+let cur=0,tgt=0;
+function target(){if(window.__p!==undefined)return window.__p;if(dbg!==null&&!isNaN(dbg))return dbg;const h=$('track').offsetHeight-innerHeight;return h>0?clamp(scrollY/h):0}
+function reveal(el,p,a){const v=clamp((p-a)/.03);el.style.opacity=v;el.style.transform=`translateY(${(1-v)*24}px)`}
+function draw(p){
+ let act=0;
+ for(let i=0;i<N;i++){
+  const [a,b]=ch[i];const o=i===0?(p<b?clamp((b-p)/.03):0):win(p,a,b);
+  ls[i].style.opacity=o;ls[i].style.transform=`translateY(${(1-o)*18}px)`;
+  const bo=i===0?(p<b?1:clamp(1-(p-b)/.03)):o;
+  const t=clamp((p-a)/(b-a));
+  bgs[i].style.opacity=bo;bgs[i].style.transform=`scale(${1.04+t*.06}) translateY(${(t-.5)*-2}%)`;
+  if(p>=a&&p<b)act=i;
+ }
+ reveal($('C0'),p,.34);reveal($('C1'),p,.38);reveal($('C2'),p,.42);
+ reveal($('P0'),p,.54);reveal($('P1'),p,.58);
+ reveal($('F0'),p,.72);reveal($('F1'),p,.76);reveal($('F2'),p,.80);
+ [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===act));
+ $('bar').style.width=(p*100)+'%';
+ $('scroll').style.opacity=clamp(1-p/.04);
+}
+function loop(){tgt=target();cur+=(tgt-cur)*(dbg!==null||window.__p!==undefined?1:.12);draw(cur);requestAnimationFrame(loop)}
+loop();
+</script></body></html>
